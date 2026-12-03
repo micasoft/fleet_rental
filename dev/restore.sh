@@ -62,4 +62,14 @@ not_owned=$(as_user -At -c "
 echo ">> neutralizing (crons, mail servers off)" >&2
 odoo neutralize --db_host "$PG_HOST" --db_port "$PG_PORT" --db_user "$PG_USER" -d "$PG_DATABASE"
 
+# Neutralize leaves one active dummy server (host "invalid", port 1025, no
+# encryption, no credentials) and clears every template's server. Point it at
+# the stack's Mailpit so e-mails are caught instead of failing.
+echo ">> sending e-mails to Mailpit" >&2
+updated=$(as_user -At -c "
+    UPDATE ir_mail_server SET smtp_host = 'mailpit', name = 'Mailpit (dev stack)'
+    WHERE active AND smtp_host = 'invalid' AND name = 'neutralization - disable emails'
+    RETURNING id;" | grep -c . || true)
+[ "$updated" = "1" ] || echo "warning: expected 1 neutralization mail server, updated $updated; set Mailpit by hand (README \"E-mails\")" >&2
+
 echo ">> done. Next: make update && make up" >&2

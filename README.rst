@@ -88,7 +88,8 @@ made with ``pg_dump -C`` or ``pg_dumpall`` are refused). Then:
    fails, the database is left empty rather than half-imported;
 3. runs ``odoo neutralize``: scheduled actions and outgoing mail servers are
    disabled so the copy never emails real customers. Only Odoo's internal
-   auto-vacuum job stays active.
+   auto-vacuum job stays active;
+4. sends e-mails to Mailpit instead (see E-mails).
 
 A SQL dump has no filestore: restore it with ``make restore-filestore``.
 Run ``make update`` afterwards so the database matches this repo's code.
@@ -121,14 +122,16 @@ E-mails
 -------
 The stack runs Mailpit next to Odoo: it catches every e-mail Odoo sends to it,
 whatever the recipient, and nothing leaves the machine. Read them at
-http://127.0.0.1:8025 (``MAILPIT_PORT``).
+http://127.0.0.1:8025 (``MAILPIT_PORT``; with ``ODOO_BIND=0.0.0.0`` also from
+other machines, at this machine's LAN address).
 
-A restored database is neutralized: its mail servers are archived and an
-active dummy one, ``neutralization - disable emails`` (host ``invalid``),
-makes every send fail. To send to Mailpit instead, in developer mode open
-Settings > Technical > Outgoing Mail Servers > ``neutralization - disable
-emails``, set SMTP Server to ``mailpit`` (port 1025 and no encryption are
-already set) and Test Connection. Redo it after every ``make restore``.
+``make restore`` sends a restored database's e-mails there: neutralize archives
+the real mail servers and adds an active dummy one (host ``invalid``, so every
+send fails); restore then renames it ``Mailpit (dev stack)`` and sets its host
+to ``mailpit``. For a database neutralized some other way, do the same by hand:
+in developer mode, Settings > Technical > Outgoing Mail Servers >
+``neutralization - disable emails``, set SMTP Server to ``mailpit`` (port 1025
+and no encryption are already set) and Test Connection.
 
 Scheduled actions stay off, so mails sent from a cron (pickup and drop-off
 reminders, recurring invoices) only go out when you run that action by hand
@@ -198,7 +201,7 @@ Options (``.env``)
 ------------------
 - ``ODOO_PORT`` (default ``8369``)
 - ``MAILPIT_PORT`` (default ``8025``): Mailpit's web page (see E-mails)
-- ``ODOO_BIND`` (default ``127.0.0.1``; ``0.0.0.0`` exposes Odoo to the LAN)
+- ``ODOO_BIND`` (default ``127.0.0.1``; ``0.0.0.0`` exposes Odoo and Mailpit to the LAN)
 - ``PGCONNECT_TIMEOUT`` (default ``10`` seconds)
 - ``PG_ADMIN_USER`` (default ``postgres``), used only by ``make restore``
 - ``EXTRA_ADDONS_PATH``: a host folder with other addons the database needs
