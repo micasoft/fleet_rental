@@ -117,6 +117,28 @@ Odoo runs with ``--dev=reload,xml``: Python changes restart the server
 automatically and XML views reload on browser refresh. New fields, data
 files and security changes still need ``make update``.
 
+E-mails
+-------
+The stack runs Mailpit next to Odoo: it catches every e-mail Odoo sends to it,
+whatever the recipient, and nothing leaves the machine. Read them at
+http://127.0.0.1:8025 (``MAILPIT_PORT``).
+
+A restored database is neutralized: its mail servers are archived and an
+active dummy one, ``neutralization - disable emails`` (host ``invalid``),
+makes every send fail. To send to Mailpit instead, in developer mode open
+Settings > Technical > Outgoing Mail Servers > ``neutralization - disable
+emails``, set SMTP Server to ``mailpit`` (port 1025 and no encryption are
+already set) and Test Connection. Redo it after every ``make restore``.
+
+Scheduled actions stay off, so mails sent from a cron (pickup and drop-off
+reminders, recurring invoices) only go out when you run that action by hand
+(Settings > Technical > Scheduled Actions > Run Manually). The quote and the
+reservation e-mails are sent at once (**Send Quote**, **Reserve**; the latter
+needs Settings > Rental Management > E-mails > "Booking reserved").
+
+To look at an e-mail without sending it: Settings > Technical > Email
+Templates > the template > Preview, then pick a rental and a language.
+
 Running the tests
 -----------------
 ``make test`` installs ``fleet_rental`` into a throwaway PostgreSQL that
@@ -175,6 +197,7 @@ loads only data files (XML, CSV, static assets), not Python models.
 Options (``.env``)
 ------------------
 - ``ODOO_PORT`` (default ``8369``)
+- ``MAILPIT_PORT`` (default ``8025``): Mailpit's web page (see E-mails)
 - ``ODOO_BIND`` (default ``127.0.0.1``; ``0.0.0.0`` exposes Odoo to the LAN)
 - ``PGCONNECT_TIMEOUT`` (default ``10`` seconds)
 - ``PG_ADMIN_USER`` (default ``postgres``), used only by ``make restore``

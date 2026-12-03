@@ -24,6 +24,15 @@ services:
       # Other addons the database needs (e.g. muk_web_*), see EXTRA_ADDONS_PATH in .env.example
       - ${EXTRA_ADDONS_PATH:-./dev/no-extra-addons}:/mnt/extra-addons-ext:ro
       - odoo_data:/var/lib/odoo
+    depends_on:
+      - mailpit
+
+  # Catches every e-mail Odoo sends; nothing leaves the machine. Odoo reaches it
+  # at host "mailpit", port 1025. See README.rst "E-mails".
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "${ODOO_BIND:-127.0.0.1}:${MAILPIT_PORT:-8025}:8025"
 
 secrets:
   pg_password:
