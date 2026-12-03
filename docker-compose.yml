@@ -12,7 +12,7 @@ services:
     env_file: .env
     ports:
       - "${ODOO_BIND:-127.0.0.1}:${ODOO_PORT:-8369}:8069"
-    mem_limit: 1g
+    mem_limit: 1536m
     secrets:
       - pg_password
     volumes:
