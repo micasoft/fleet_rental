@@ -474,8 +474,10 @@ class CarRentalContract(models.Model):
         as a notification mail, the message stays once the mail is sent and
         auto-deleted (what the composer's "keep a log" does)."""
         self.ensure_one()
-        return template.send_mail(self.id, force_send=force_send,
-                                  email_values={'is_notification': True})
+        return template.send_mail(self.id, force_send=force_send, email_values={
+            'is_notification': True,
+            'author_id': self.company_id.partner_id.id,  # not OdooBot in the crons
+        })
 
     # -- state actions ---------------------------------------------------------------------------
 
@@ -831,7 +833,11 @@ class CarRentalContract(models.Model):
         description = Markup("<br/>").join(Markup("%s : %s") % (label, value or '')
                                            for label, value in rows)
         alarms = self.env['calendar.alarm'].search([('duration', '=', 1), ('interval', '=', 'days')])
+        # Organizer: the salesperson's user, else whoever saves the contract.
+        # Odoo sends the invitations from the organizer's address.
+        organizer = self.sales_person.user_ids.filtered(lambda u: not u.share)[:1] or self.env.user
         return {
+            'user_id': organizer.id,
             'name': "%s : %s" % (title, self.vehicle_id.name),
             'location': where,
             'start': when - timedelta(minutes=30),

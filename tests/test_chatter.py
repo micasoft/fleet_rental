@@ -45,6 +45,7 @@ class TestChatter(FleetRentalCommon):
         message = self.logged(contract, 'Rental quote for')
         self.assertEqual(len(message), 1)
         self.assertIn(self.customer, message.partner_ids)
+        self.assertEqual(message.author_id, self.company.partner_id)
 
     def test_reservation_logged(self):
         self.set_param('fleet_rental_send_booking')
@@ -75,7 +76,9 @@ class TestChatter(FleetRentalCommon):
             active_model='account.move', active_ids=invoice.ids,
         ).create({}).action_create_payments()
         self.send_queue()
-        self.assertEqual(len(self.logged(contract, 'Payment Received')), 1)
+        message = self.logged(contract, 'Payment Received')
+        self.assertEqual(len(message), 1)
+        self.assertEqual(message.author_id, self.company.partner_id)
 
     # -- pick-up and drop-off handlers -------------------------------------------
 
@@ -86,6 +89,7 @@ class TestChatter(FleetRentalCommon):
         self.send_queue()
         message = self.logged(contract, 'Pickup tomorrow')
         self.assertEqual(len(message), 1)
+        self.assertEqual(message.author_id, self.company.partner_id)  # not OdooBot
         self.assertIn(self.pickup_partner, message.partner_ids)
 
     def test_next_dropoff_logged(self):

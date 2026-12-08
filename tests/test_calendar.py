@@ -30,6 +30,18 @@ class TestCalendar(FleetRentalCommon):
         self.assertLessEqual(contract.sales_person | self.pickup_partner, pickup.partner_ids)
         self.assertLessEqual(contract.sales_person | self.dropoff_partner, dropoff.partner_ids)
 
+    def test_organizer_is_salesperson(self):
+        """The salesperson's user organizes the events: Odoo sends the
+        invitations from the organizer, never from OdooBot."""
+        contract = self.reserved(sales_person=self.user_manager.partner_id.id)
+        events = contract.calendar_start_date_id | contract.calendar_end_date_id
+        self.assertEqual(events.user_id, self.user_manager)
+
+    def test_organizer_without_salesperson_user(self):
+        """A salesperson with no user: whoever saves the contract organizes."""
+        contract = self.reserved(sales_person=self.customer.id)
+        self.assertEqual(contract.calendar_start_date_id.user_id, self.env.user)
+
     def test_sync_off_no_events(self):
         self.env['ir.config_parameter'].sudo().set_param('fleet_rental_calendar_sync', False)
         contract = self.reserved()

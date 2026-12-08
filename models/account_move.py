@@ -68,7 +68,7 @@ class AccountMove(models.Model):
         )
         self.env['mail.mail'].sudo().create({
             'subject': _("Payment Received: %s", self.name),
-            'author_id': self.env.user.partner_id.id,
+            'author_id': self.fleet_rent_id.company_id.partner_id.id,
             'body_html': body,
             'body': body,  # what the chatter shows
             'email_to': self.partner_id.email,
