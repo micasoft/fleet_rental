@@ -462,6 +462,16 @@ class CarRentalContract(models.Model):
         self.reserved_fleet_id.unlink()
         (self.calendar_start_date_id | self.calendar_end_date_id).unlink()
 
+    # -- e-mails --------------------------------------------------------------------------------
+
+    def _send_logged_mail(self, template, force_send=False):
+        """Send `template` for the contract and keep a copy in its chatter:
+        as a notification mail, the message stays once the mail is sent and
+        auto-deleted (what the composer's "keep a log" does)."""
+        self.ensure_one()
+        return template.send_mail(self.id, force_send=force_send,
+                                  email_values={'is_notification': True})
+
     # -- state actions ---------------------------------------------------------------------------
 
     def action_send_quote(self):
@@ -470,7 +480,7 @@ class CarRentalContract(models.Model):
         template = self.env.ref('fleet_rental.mail_template_quote')
         for contract in self:
             contract.sent_quote = True
-            template.send_mail(contract.id, force_send=True)
+            contract._send_logged_mail(template, force_send=True)
 
     def action_confirm(self):
         """Reserve the vehicle, number the contract and send the booking mail."""
@@ -490,8 +500,8 @@ class CarRentalContract(models.Model):
                 values['name'] = contract._next_number()
             contract.write(values)
             if send_booking:
-                self.env.ref('fleet_rental.mail_template_reserved').send_mail(
-                    contract.id, force_send=True)
+                contract._send_logged_mail(
+                    self.env.ref('fleet_rental.mail_template_reserved'), force_send=True)
 
     def _next_number(self):
         self.ensure_one()
@@ -639,11 +649,11 @@ class CarRentalContract(models.Model):
         pickup = self.env.ref('fleet_rental.mail_template_next_pickup')
         for contract in self._active_contracts(['reserved']):
             if self._local_date(contract.rent_start_date) == tomorrow:
-                pickup.send_mail(contract.id)
+                contract._send_logged_mail(pickup)
         dropoff = self.env.ref('fleet_rental.mail_template_next_dropoff')
         for contract in self._active_contracts(['running']):
             if self._local_date(contract.rent_end_date) == tomorrow:
-                dropoff.send_mail(contract.id)
+                contract._send_logged_mail(dropoff)
 
     # -- invoicing ----------------------------------------------------------------------------------
 
@@ -730,8 +740,8 @@ class CarRentalContract(models.Model):
             'invoice_ref': invoice.id,
         })
         if self._get_param('fleet_rental_send_recurring_reminder'):
-            self.env.ref('fleet_rental.mail_template_recurring_reminder').with_context(
-                invoice=invoice).send_mail(self.id)
+            self._send_logged_mail(self.env.ref(
+                'fleet_rental.mail_template_recurring_reminder').with_context(invoice=invoice))
         return invoice
 
     def action_invoice_create(self):
@@ -841,9 +851,16 @@ class CarRentalContract(models.Model):
         Event = self.env['calendar.event'].with_user(SUPERUSER_ID).with_context(mail_notify_author=True)
         if event:
             Event.browse(event.id).write(values)
+            message = _("%(event)s event updated in the calendar of: %(attendees)s")
         else:
             event = Event.create(values)
+            message = _("%(event)s event created in the calendar of: %(attendees)s")
         self.sudo().write({event_field: event.id, hash_field: digest})
+        # Odoo e-mails the attendees from the event: log it on the contract
+        self.sudo().message_post(
+            body=message % {'event': _("Pick up") if kind == 'start' else _("Drop off"),
+                            'attendees': ", ".join(event.partner_ids.mapped('name'))},
+            author_id=self.env.user.partner_id.id)
 
     def _calendar_sync_enabled(self):
         return bool(self._get_param('fleet_rental_calendar_sync'))

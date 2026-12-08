@@ -20,7 +20,7 @@
 #############################################################################
 from markupsafe import Markup
 
-from odoo import fields, models, _
+from odoo import Command, fields, models, _
 
 
 class AccountMove(models.Model):
@@ -70,5 +70,11 @@ class AccountMove(models.Model):
             'subject': _("Payment Received: %s", self.name),
             'author_id': self.env.user.partner_id.id,
             'body_html': body,
+            'body': body,  # what the chatter shows
             'email_to': self.partner_id.email,
+            # kept in the contract's chatter once sent
+            'model': 'car.rental.contract',
+            'res_id': self.fleet_rent_id.id,
+            'partner_ids': [Command.set(self.partner_id.ids)],
+            'is_notification': True,
         }).send()
