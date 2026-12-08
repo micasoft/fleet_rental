@@ -209,7 +209,9 @@ Options (``.env``)
   the addons path *after* this repo, so this repo's ``fleet_rental`` always
   wins over another copy. Restart (``make down && make up``) after changing it.
 
-Odoo runs with ``workers = 1``; see ``dev/odoo.conf``. With a single worker
-Odoo cannot render PDF reports (wkhtmltopdf calls back into the server);
-set ``workers = 2`` to print contracts/reservations. Odoo is pinned to
-``PG_DATABASE`` and the database manager/list is disabled.
+Odoo runs in threaded mode (``workers = 0``, see ``dev/odoo.conf``), with
+``--dev=reload,xml``: Python and XML changes reload without a restart, and
+PDF reports print. To test with prefork workers, use at least
+``workers = 2``: with one, Odoo cannot render PDF reports (wkhtmltopdf calls
+back into the server). Odoo is pinned to ``PG_DATABASE`` and the database
+manager/list is disabled.
