@@ -127,9 +127,10 @@ class TestPricing(FleetRentalCommon):
 
     # -- a price band must cover the rental -------------------------------
 
-    def priced_contract(self, vehicle, end):
+    def priced_contract(self, vehicle, end, **vals):
+        vals.setdefault('rent_cost', 0)  # no price typed in
         return self.make_contract(vehicle_id=vehicle.id, rent_start_date='2026-03-02 10:00:00',
-                                  rent_end_date=end)
+                                  rent_end_date=end, **vals)
 
     def test_confirm_covered_length(self):
         contract = self.priced_contract(self.priced, '2026-03-12 10:00:00')  # 10 days
@@ -152,3 +153,47 @@ class TestPricing(FleetRentalCommon):
         contract = self.priced_contract(self.unpriced, '2026-03-05 10:00:00')
         with self.assertRaises(UserError):
             contract.action_confirm()
+
+    # -- no band: the price typed in is kept --------------------------------
+
+    def test_confirm_without_band_with_rent(self):
+        """A vehicle without bands is confirmed when the rent was typed in."""
+        contract = self.priced_contract(self.unpriced, '2026-03-05 10:00:00', rent_cost=300)
+        contract.action_confirm()
+        self.assertEqual((contract.state, contract.rent_cost), ('reserved', 300))
+
+    def test_confirm_past_last_band_with_rent(self):
+        contract = self.priced_contract(self.priced, '2026-03-13 10:00:00', rent_cost=500)  # 11 days
+        contract.action_confirm()
+        self.assertEqual((contract.state, contract.rent_cost), ('reserved', 500))
+
+    def extend(self, contract, new_end):
+        contract.action_extend_rent()
+        contract.rent_end_date = new_end
+        contract.action_confirm_extend_rent()
+
+    def test_extend_without_band_uses_daily_price(self):
+        """3 days at 70 typed in; extended to 5 days: 5 x 70."""
+        contract = self.priced_contract(self.unpriced, '2026-03-05 10:00:00',
+                                        car_cost_per_day=70, rent_cost=210)
+        contract.action_confirm()
+        self.extend(contract, datetime(2026, 3, 7, 10, 0))
+        self.assertEqual((contract.car_cost_per_day, contract.rent_cost), (70, 350))
+
+    def test_extend_without_band_or_daily_price_keeps_rent(self):
+        contract = self.priced_contract(self.unpriced, '2026-03-05 10:00:00', rent_cost=300)
+        contract.action_confirm()
+        self.extend(contract, datetime(2026, 3, 7, 10, 0))
+        self.assertEqual(contract.rent_cost, 300)
+
+    def test_form_date_change_without_band_keeps_rent(self):
+        form = self.contract_form('2026-03-02 10:00', '2026-03-05 10:00', vehicle=self.unpriced)
+        form.rent_cost = 300
+        form.rent_end_date = datetime(2026, 3, 6, 10, 0)
+        self.assertEqual(form.rent_cost, 300)
+
+    def test_form_date_change_without_band_uses_daily_price(self):
+        form = self.contract_form('2026-03-02 10:00', '2026-03-05 10:00', vehicle=self.unpriced)
+        form.car_cost_per_day = 70
+        form.rent_end_date = datetime(2026, 3, 6, 10, 0)
+        self.assertEqual(form.rent_cost, 4 * 70)

@@ -1367,8 +1367,12 @@ msgstr "Nenhum levantamento aqui"
 #. odoo-python
 #: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
-msgid "No price band covers %(days)s days for vehicle %(vehicle)s. Add one to the vehicle's rental prices."
-msgstr "Nenhum escalão de preço cobre %(days)s dias para o veículo %(vehicle)s. Adicione um aos preços de aluguer do veículo."
+msgid ""
+"No price band covers %(days)s days for vehicle %(vehicle)s. Add one to the "
+"vehicle's rental prices, or enter the rent cost."
+msgstr ""
+"Nenhum escalão de preço cobre %(days)s dias para o veículo %(vehicle)s. "
+"Adicione um aos preços de aluguer do veículo, ou indique o custo do aluguer."
 
 #. module: fleet_rental
 #: model_terms:ir.actions.act_window,help:fleet_rental.action_fleet_rental_analysis

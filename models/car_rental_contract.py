@@ -423,19 +423,24 @@ class CarRentalContract(models.Model):
             lambda band: band.day_from <= days <= band.day_to)[:1]
 
     def _apply_band_price(self):
-        """Daily price from the price band, rent = daily price x days."""
+        """Rent = daily price x days, the daily price from the price band.
+        Without a band the price typed in stays: the daily price if any,
+        otherwise the rent cost itself."""
         for contract in self:
-            contract.car_cost_per_day = contract._price_band().cost_per_day
-            contract.rent_cost = contract.car_cost_per_day * max(contract.contract_days, 0)
+            band = contract._price_band()
+            if band:
+                contract.car_cost_per_day = band.cost_per_day
+            if band or contract.car_cost_per_day:
+                contract.rent_cost = contract.car_cost_per_day * max(contract.contract_days, 0)
 
     def _check_price_band(self):
-        """Refuse a contract whose length no price band of its vehicle covers
-        (it would be rented for free)."""
+        """Refuse a contract with no price: no price band of its vehicle covers
+        its length and no rent cost was typed in (it would be rented for free)."""
         for contract in self:
-            if not contract._price_band():
+            if not contract._price_band() and contract.rent_cost <= 0:
                 raise UserError(_(
                     "No price band covers %(days)s days for vehicle %(vehicle)s. "
-                    "Add one to the vehicle's rental prices.",
+                    "Add one to the vehicle's rental prices, or enter the rent cost.",
                     days=contract.contract_days, vehicle=contract.vehicle_id.display_name))
 
     def _update_tool_quantities(self):
