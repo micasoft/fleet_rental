@@ -107,6 +107,11 @@ class CarRentalContract(models.Model):
     customer_id = fields.Many2one('res.partner', string='Customer', required=True)
     driver_id = fields.Many2one('res.partner', string='Driver', required=True, tracking=True)
     driver_extra_id = fields.Many2one('res.partner', string='Extra Driver', tracking=True)
+    # numbers the pickup/drop-off staff tap to call
+    customer_phone = fields.Char(related='customer_id.phone', string="Customer phone")
+    customer_mobile = fields.Char(related='customer_id.mobile', string="Customer mobile")
+    driver_phone = fields.Char(related='driver_id.phone', string="Driver phone")
+    driver_mobile = fields.Char(related='driver_id.mobile', string="Driver mobile")
     sales_person = fields.Many2one('res.partner', string='Sales Person',
                                    default=lambda self: self.env.user.partner_id)
     handle_pickup = fields.Many2one('res.partner', string='Handle Pickup',

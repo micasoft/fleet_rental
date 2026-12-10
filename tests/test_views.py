@@ -56,6 +56,14 @@ class TestViews(FleetRentalCommon):
             form.meters_dropoff_value = 12500
         self.assertEqual(self.contract.meters_dropoff_value, 12500)
 
+    def test_contact_phones(self):
+        """The staff see the customer's and driver's numbers, to call them."""
+        self.customer.mobile = '+351 912 000 000'
+        contract = self.contract.with_user(self.user_limited)
+        self.assertEqual((contract.customer_phone, contract.customer_mobile),
+                         ('+351 111 111 111', '+351 912 000 000'))
+        self.assertFalse(contract.driver_phone)
+
     def test_staff_today_filters(self):
         now = fields.Datetime.now().replace(hour=12, minute=0, second=0)
         today = self.make_contract(vehicle_id=self.vehicle2.id, rent_start_date=now,
