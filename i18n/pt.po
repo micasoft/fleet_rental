@@ -2271,3 +2271,47 @@ msgstr "os km na devolução (pelo menos %s)"
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "the km at pickup"
 msgstr "os km no levantamento"
+
+#. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__customer_phone
+msgid "Customer phone"
+msgstr "Telefone do cliente"
+
+#. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__customer_mobile
+msgid "Customer mobile"
+msgstr "Telemóvel do cliente"
+
+#. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__driver_phone
+msgid "Driver phone"
+msgstr "Telefone do condutor"
+
+#. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__driver_mobile
+msgid "Driver mobile"
+msgstr "Telemóvel do condutor"
+
+#. module: fleet_rental
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_form
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_form
+msgid "Location"
+msgstr "Local"
+
+#. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/attachment_preview.xml:0
+msgid "Add photo"
+msgstr "Adicionar foto"
+
+#. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/fuel_slider.xml:0
+msgid "E"
+msgstr "V"
+
+#. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/fuel_slider.xml:0
+msgid "F"
+msgstr "C"
