@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fleet_rental.HandoverDatetimeField">
+        <div class="o_handover_datetime d-flex gap-2 w-100">
+            <input type="datetime-local" class="form-control flex-grow-1"
+                   t-att-value="inputValue"
+                   t-att-disabled="props.readonly"
+                   t-on-change="onChange"/>
+            <button t-if="!props.readonly" type="button" class="btn btn-secondary"
+                    t-on-click="setNow">Now</button>
+        </div>
+    </t>
+
+</templates>

@@ -135,7 +135,7 @@
                         <field name="car_deposit" readonly="1"/>
                     </group>
                     <group name="pickup" string="Pickup">
-                        <field name="rent_pickup_date"/>
+                        <field name="rent_pickup_date" widget="fleet_rental_handover_datetime"/>
                         <label for="meters_pickup_value"/>
                         <div class="o_row">
                             <field name="meters_pickup_value" class="o_handover_km"
@@ -304,7 +304,7 @@
                         <field name="fuel_tunk_pickup" widget="fleet_rental_fuel_slider" readonly="1"/>
                     </group>
                     <group name="dropoff" string="Drop-off">
-                        <field name="rent_dropoff_date"/>
+                        <field name="rent_dropoff_date" widget="fleet_rental_handover_datetime"/>
                         <label for="meters_dropoff_value"/>
                         <div class="o_row">
                             <field name="meters_dropoff_value" class="o_handover_km"

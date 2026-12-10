@@ -89,3 +89,10 @@
     min-height: 3.25rem;
     font-size: 1.2rem;
 }
+
+/* Picked up at / Dropped off at: large native picker and Now button */
+.o_fleet_rental_handover .o_handover_datetime input,
+.o_fleet_rental_handover .o_handover_datetime .btn {
+    min-height: 3rem;
+    font-size: 1.2rem;
+}

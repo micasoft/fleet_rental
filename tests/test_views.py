@@ -96,6 +96,14 @@ class TestViews(FleetRentalCommon):
                     self.assertEqual(node.get('widget'), 'phone')
                     self.assertIn(phone, node.get('invisible'))
 
+    def test_handover_time_widget(self):
+        """Picked up at / Dropped off at: the phone's own picker plus a Now button."""
+        for xmlid, field in (('fleet_rental.car_rental_contract_pickup_form', 'rent_pickup_date'),
+                             ('fleet_rental.car_rental_contract_dropoff_form', 'rent_dropoff_date')):
+            with self.subTest(form=xmlid):
+                [node] = self.form_arch(xmlid).xpath(f"//field[@name='{field}']")
+                self.assertEqual(node.get('widget'), 'fleet_rental_handover_datetime')
+
     def test_pickup_form_records_fuel(self):
         with Form(self.contract.with_user(self.user_limited),
                   view='fleet_rental.car_rental_contract_pickup_form') as form:

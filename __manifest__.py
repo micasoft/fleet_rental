@@ -58,6 +58,8 @@ phone (km, fuel, photos, signature), and the rental invoiced through Accounting.
             'fleet_rental/static/src/css/handover.css',
             'fleet_rental/static/src/js/fuel_slider.js',
             'fleet_rental/static/src/xml/fuel_slider.xml',
+            'fleet_rental/static/src/js/handover_datetime.js',
+            'fleet_rental/static/src/xml/handover_datetime.xml',
         ]
     },
     'images': ['static/description/banner.jpg'],

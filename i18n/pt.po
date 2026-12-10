@@ -2315,3 +2315,9 @@ msgstr "V"
 #: code:addons/fleet_rental/static/src/xml/fuel_slider.xml:0
 msgid "F"
 msgstr "C"
+
+#. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/handover_datetime.xml:0
+msgid "Now"
+msgstr "Agora"
