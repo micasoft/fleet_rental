@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="fleet_rental.FuelSliderField">
+        <div class="o_fuel_slider_field w-100">
+            <div class="o_fuel_readout" t-esc="label"/>
+            <input type="range" min="0" max="100" step="5"
+                   class="form-range o_fuel_slider"
+                   t-att-value="value"
+                   t-att-disabled="props.readonly"
+                   t-on-input="onInput"/>
+            <div class="o_fuel_marks d-flex justify-content-between text-muted">
+                <span>E</span><span>½</span><span>F</span>
+            </div>
+        </div>
+    </t>
+
+</templates>

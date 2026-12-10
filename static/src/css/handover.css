@@ -1,0 +1,39 @@
+/* Pickup and drop-off screens, used on a phone at the car. */
+
+.o_fleet_rental_handover .o_fuel_slider_field {
+    padding: 0.25rem 0;
+}
+
+.o_fleet_rental_handover .o_fuel_readout {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.o_fleet_rental_handover .o_fuel_slider {
+    width: 100%;
+    height: 2.5rem;
+}
+
+.o_fleet_rental_handover .o_fuel_slider::-webkit-slider-thumb {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: -0.85rem;
+}
+
+.o_fleet_rental_handover .o_fuel_slider::-moz-range-thumb {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.o_fleet_rental_handover .o_fuel_slider::-webkit-slider-runnable-track {
+    height: 0.6rem;
+}
+
+.o_fleet_rental_handover .o_fuel_slider::-moz-range-track {
+    height: 0.6rem;
+}
+
+.o_fleet_rental_handover .o_fuel_marks {
+    font-size: 1rem;
+}
