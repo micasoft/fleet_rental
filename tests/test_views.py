@@ -1,6 +1,8 @@
 import base64
 from datetime import timedelta
 
+from lxml import etree
+
 from odoo import fields
 from odoo.tests import Form, tagged
 
@@ -63,6 +65,42 @@ class TestViews(FleetRentalCommon):
         self.assertEqual((contract.customer_phone, contract.customer_mobile),
                          ('+351 111 111 111', '+351 912 000 000'))
         self.assertFalse(contract.driver_phone)
+
+    def form_arch(self, xmlid):
+        view = self.env.ref(xmlid)
+        arch = self.env['car.rental.contract'].with_user(self.user_limited).get_views(
+            [(view.id, 'form')])['views']['form']['arch']
+        return etree.fromstring(arch)
+
+    def test_handover_forms_for_phone(self):
+        """Phone layout: Complete button in the page (not folded in the header),
+        fuel slider, numeric km, tap-to-call numbers shown only when set."""
+        for xmlid, button, km, fuel, state in (
+                ('fleet_rental.car_rental_contract_pickup_form', 'action_complete_pickup',
+                 'meters_pickup_value', 'fuel_tunk_pickup', 'reserved'),
+                ('fleet_rental.car_rental_contract_dropoff_form', 'action_complete_dropoff',
+                 'meters_dropoff_value', 'fuel_tunk_dropoff', 'running')):
+            with self.subTest(form=xmlid):
+                arch = self.form_arch(xmlid)
+                self.assertIn('o_fleet_rental_handover', arch.get('class'))
+                self.assertFalse(arch.xpath(f"//header//button[@name='{button}']"))
+                [complete] = arch.xpath(f"//sheet//button[@name='{button}']")
+                self.assertIn('btn-lg', complete.get('class'))
+                self.assertIn(state, complete.get('invisible'))
+                self.assertEqual(arch.xpath(f"//field[@name='{fuel}']")[0].get('widget'),
+                                 'fleet_rental_fuel_slider')
+                self.assertIn("'type': 'number'",
+                              arch.xpath(f"//field[@name='{km}']")[0].get('options'))
+                for phone in ('customer_phone', 'customer_mobile', 'driver_phone', 'driver_mobile'):
+                    [node] = arch.xpath(f"//field[@name='{phone}']")
+                    self.assertEqual(node.get('widget'), 'phone')
+                    self.assertIn(phone, node.get('invisible'))
+
+    def test_pickup_form_records_fuel(self):
+        with Form(self.contract.with_user(self.user_limited),
+                  view='fleet_rental.car_rental_contract_pickup_form') as form:
+            form.fuel_tunk_pickup = 75
+        self.assertEqual(self.contract.fuel_tunk_pickup, 75)
 
     def test_staff_today_filters(self):
         now = fields.Datetime.now().replace(hour=12, minute=0, second=0)

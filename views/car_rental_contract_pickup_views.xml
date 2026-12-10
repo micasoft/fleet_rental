@@ -107,10 +107,8 @@
         <field name="model">car.rental.contract</field>
         <field name="priority">20</field>
         <field name="arch" type="xml">
-            <form string="Pickup" create="0" delete="0" duplicate="0">
+            <form string="Pickup" create="0" delete="0" duplicate="0" class="o_fleet_rental_handover">
                 <header>
-                    <button name="action_complete_pickup" type="object" string="Complete pickup"
-                            class="btn-primary" invisible="state != 'reserved'"/>
                     <field name="state" widget="statusbar" statusbar_visible="reserved,running"/>
                 </header>
                 <sheet>
@@ -118,26 +116,33 @@
                         <h1><field name="vehicle_id" readonly="1" options="{'no_open': True}"/></h1>
                         <field name="name" readonly="1" class="text-muted"/>
                     </div>
-                    <group name="booking" string="Booking">
+                    <div class="o_handover_when">
+                        <div><i class="fa fa-clock-o me-2" title="Pickup"/><field name="rent_start_date" readonly="1"/></div>
+                        <div><i class="fa fa-map-marker me-2" title="Location"/><field name="pickup_location" readonly="1"/></div>
+                    </div>
+                    <group name="booking" string="Booking" class="o_handover_card">
                         <field name="customer_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="customer_phone" widget="phone" invisible="not customer_phone"/>
+                        <field name="customer_mobile" widget="phone" invisible="not customer_mobile"/>
                         <field name="driver_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="driver_phone" widget="phone" invisible="not driver_phone"/>
+                        <field name="driver_mobile" widget="phone" invisible="not driver_mobile"/>
                         <field name="driver_extra_id" readonly="1" options="{'no_open': True}"
                                invisible="not driver_extra_id"/>
-                        <field name="rent_start_date" readonly="1"/>
-                        <field name="pickup_location" readonly="1"/>
                         <field name="rent_end_date" readonly="1"/>
                         <field name="dropoff_location" readonly="1"/>
                         <field name="list_line_tools" readonly="1"/>
+                        <field name="car_deposit" readonly="1"/>
                     </group>
                     <group name="pickup" string="Pickup">
                         <field name="rent_pickup_date"/>
                         <label for="meters_pickup_value"/>
                         <div class="o_row">
-                            <field name="meters_pickup_value" options="{'digits': [7, 0]}"/>
+                            <field name="meters_pickup_value" class="o_handover_km"
+                                   options="{'type': 'number', 'digits': [7, 0]}"/>
                             <field name="meters_pickup_unit" readonly="1" nolabel="1"/>
                         </div>
-                        <field name="fuel_tunk_pickup" widget="progressbar"
-                               options="{'editable': true}"/>
+                        <field name="fuel_tunk_pickup" widget="fleet_rental_fuel_slider"/>
                     </group>
                     <group name="photos" string="Photos">
                         <field name="attachment_pickup_ids" nolabel="1" colspan="2"
@@ -152,6 +157,10 @@
                         <field name="notes" nolabel="1" colspan="2"
                                placeholder="Scratches, missing items, anything to report…"/>
                     </group>
+                    <div class="o_handover_complete" invisible="state != 'reserved'">
+                        <button name="action_complete_pickup" type="object" string="Complete pickup"
+                                class="btn btn-primary btn-lg w-100" invisible="state != 'reserved'"/>
+                    </div>
                 </sheet>
             </form>
         </field>
@@ -264,10 +273,8 @@
         <field name="model">car.rental.contract</field>
         <field name="priority">20</field>
         <field name="arch" type="xml">
-            <form string="Drop-off" create="0" delete="0" duplicate="0">
+            <form string="Drop-off" create="0" delete="0" duplicate="0" class="o_fleet_rental_handover">
                 <header>
-                    <button name="action_complete_dropoff" type="object" string="Complete drop-off"
-                            class="btn-primary" invisible="state != 'running'"/>
                     <field name="state" widget="statusbar" statusbar_visible="running,checking"/>
                 </header>
                 <sheet>
@@ -275,28 +282,36 @@
                         <h1><field name="vehicle_id" readonly="1" options="{'no_open': True}"/></h1>
                         <field name="name" readonly="1" class="text-muted"/>
                     </div>
-                    <group name="booking" string="Booking">
+                    <div class="o_handover_when">
+                        <div><i class="fa fa-clock-o me-2" title="Drop-off"/><field name="rent_end_date" readonly="1"/></div>
+                        <div><i class="fa fa-map-marker me-2" title="Location"/><field name="dropoff_location" readonly="1"/></div>
+                    </div>
+                    <group name="booking" string="Booking" class="o_handover_card">
                         <field name="customer_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="customer_phone" widget="phone" invisible="not customer_phone"/>
+                        <field name="customer_mobile" widget="phone" invisible="not customer_mobile"/>
                         <field name="driver_id" readonly="1" options="{'no_open': True}"/>
-                        <field name="rent_end_date" readonly="1"/>
-                        <field name="dropoff_location" readonly="1"/>
+                        <field name="driver_phone" widget="phone" invisible="not driver_phone"/>
+                        <field name="driver_mobile" widget="phone" invisible="not driver_mobile"/>
+                        <field name="driver_extra_id" readonly="1" options="{'no_open': True}"
+                               invisible="not driver_extra_id"/>
                         <field name="list_line_tools" readonly="1"/>
                         <label for="meters_pickup_value"/>
                         <div class="o_row">
                             <field name="meters_pickup_value" readonly="1"/>
                             <field name="meters_pickup_unit" readonly="1" nolabel="1"/>
                         </div>
-                        <field name="fuel_tunk_pickup" widget="progressbar" readonly="1"/>
+                        <field name="fuel_tunk_pickup" widget="fleet_rental_fuel_slider" readonly="1"/>
                     </group>
                     <group name="dropoff" string="Drop-off">
                         <field name="rent_dropoff_date"/>
                         <label for="meters_dropoff_value"/>
                         <div class="o_row">
-                            <field name="meters_dropoff_value" options="{'digits': [7, 0]}"/>
+                            <field name="meters_dropoff_value" class="o_handover_km"
+                                   options="{'type': 'number', 'digits': [7, 0]}"/>
                             <field name="meters_dropoff_unit" readonly="1" nolabel="1"/>
                         </div>
-                        <field name="fuel_tunk_dropoff" widget="progressbar"
-                               options="{'editable': true}"/>
+                        <field name="fuel_tunk_dropoff" widget="fleet_rental_fuel_slider"/>
                     </group>
                     <group name="photos" string="Photos">
                         <field name="attachment_dropoff_ids" nolabel="1" colspan="2"
@@ -311,6 +326,10 @@
                         <field name="notes" nolabel="1" colspan="2"
                                placeholder="Damage, missing items, anything to report…"/>
                     </group>
+                    <div class="o_handover_complete" invisible="state != 'running'">
+                        <button name="action_complete_dropoff" type="object" string="Complete drop-off"
+                                class="btn btn-primary btn-lg w-100" invisible="state != 'running'"/>
+                    </div>
                 </sheet>
             </form>
         </field>

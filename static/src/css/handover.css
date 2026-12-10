@@ -37,3 +37,55 @@
 .o_fleet_rental_handover .o_fuel_marks {
     font-size: 1rem;
 }
+
+/* Readable booking: bigger type, the when/where first */
+.o_fleet_rental_handover .o_form_sheet {
+    font-size: 1.05rem;
+    padding-bottom: 5rem; /* room for the sticky Complete button */
+}
+
+.o_fleet_rental_handover .o_handover_when {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0.5rem 0 1rem;
+}
+
+.o_fleet_rental_handover .o_handover_card .o_field_phone a {
+    font-size: 1.15rem;
+}
+
+/* Km: a large input */
+.o_fleet_rental_handover .o_handover_km input {
+    font-size: 1.6rem;
+    font-weight: bold;
+    min-height: 3rem;
+}
+
+/* Photos: large Add photo button, large delete target */
+.o_fleet_rental_handover .o_attach {
+    width: 100%;
+    min-height: 3rem;
+    font-size: 1.1rem;
+}
+
+.o_fleet_rental_handover .o_attachment_delete {
+    width: 2rem;
+    height: 2rem;
+    line-height: 2rem;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+/* Complete pickup / drop-off: always in view at the bottom */
+.o_fleet_rental_handover .o_handover_complete {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    padding: 0.75rem 0;
+    background: var(--o-view-background-color, #fff);
+}
+
+.o_fleet_rental_handover .o_handover_complete .btn {
+    min-height: 3.25rem;
+    font-size: 1.2rem;
+}
