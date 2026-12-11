@@ -15,11 +15,11 @@
 
     <!-- Rule for filtering limited group to Car Rental Contract model -->
     <record id="car_rental_contract_filter_limited_group" model="ir.rule">
-        <field name="name">Car Rental Contract Filtering by State and and User</field>
+        <field name="name">Car Rental Contract: own handovers, until verified</field>
         <field name="model_id" ref="fleet_rental.model_car_rental_contract"/>
          <field name="groups"
                eval="[(4, ref('fleet_rental.fleet_car_rental_group_limited'))]"/>
-        <field name="domain_force">[('state', 'in', ['reserved', 'running', '']), '|', ('handle_pickup', '=', user.partner_id.id), ('handle_dropoff', '=', user.partner_id.id)]</field>
+        <field name="domain_force">[('state', 'in', ['reserved', 'running', 'checking']), '|', ('handle_pickup', '=', user.partner_id.id), ('handle_dropoff', '=', user.partner_id.id)]</field>
     </record>
 
     <!-- Rule for reset the filtering of Car Rental Contract model -->

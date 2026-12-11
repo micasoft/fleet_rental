@@ -10,10 +10,10 @@ msgstr ""
 "PO-Revision-Date: 2026-11-27 15:23+0000\n"
 "Last-Translator: Jorge Carneiro\n"
 "Language-Team: \n"
+"Language: pt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: pt\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: fleet_rental
@@ -26,6 +26,18 @@ msgstr "# Faturas"
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "%(contract)s is not %(state)s."
 msgstr "%(contract)s não está em %(state)s."
+
+#. module: fleet_rental
+#. odoo-python
+#: code:addons/fleet_rental/models/car_rental_contract.py:0
+msgid "%(event)s event created in the calendar of: %(attendees)s"
+msgstr "Evento %(event)s criado no calendário de: %(attendees)s"
+
+#. module: fleet_rental
+#. odoo-python
+#: code:addons/fleet_rental/models/car_rental_contract.py:0
+msgid "%(event)s event updated in the calendar of: %(attendees)s"
+msgstr "Evento %(event)s atualizado no calendário de: %(attendees)s"
 
 #. module: fleet_rental
 #: model:ir.actions.report,print_report_name:fleet_rental.car_rental_contract_pdf
@@ -237,20 +249,24 @@ msgstr ""
 "        "
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_kanban
-msgid "<i class=\"fa fa-clock-o me-1\" title=\"Drop-off\"/>"
-msgstr "<i class=\"fa fa-clock-o me-1\" title=\"Devolução\"/>"
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_kanban
+msgid "<i class=\"fa fa-clock-o me-1\" title=\"When\"/>"
+msgstr "<i class=\"fa fa-clock-o me-1\" title=\"Quando\"/>"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_kanban
-msgid "<i class=\"fa fa-clock-o me-1\" title=\"Pickup\"/>"
-msgstr "<i class=\"fa fa-clock-o me-1\" title=\"Levantamento\"/>"
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
+msgid "<i class=\"fa fa-clock-o me-2\" title=\"When\"/>"
+msgstr "<i class=\"fa fa-clock-o me-2\" title=\"Quando\"/>"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_kanban
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_kanban
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_kanban
 msgid "<i class=\"fa fa-map-marker me-1\" title=\"Location\"/>"
 msgstr "<i class=\"fa fa-map-marker me-1\" title=\"Local\"/>"
+
+#. module: fleet_rental
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
+msgid "<i class=\"fa fa-map-marker me-2\" title=\"Location\"/>"
+msgstr "<i class=\"fa fa-map-marker me-2\" title=\"Local\"/>"
 
 #. module: fleet_rental
 #: model:ir.actions.act_window,name:fleet_rental.action_fleet_car_tools
@@ -262,7 +278,6 @@ msgstr "Extras/Acessórios"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__list_line_tools
 msgid "Accessories/Tools"
@@ -294,13 +309,18 @@ msgid "Add an accessory"
 msgstr "Adicionar um acessório"
 
 #. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/attachment_preview.xml:0
+msgid "Add photo"
+msgstr "Adicionar foto"
+
+#. module: fleet_rental
 #: model:res.groups,name:fleet_rental.fleet_car_rental_group_manager
 msgid "Administrator"
 msgstr "Administrador"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/account_move.py:0
 #: code:addons/fleet_rental/models/account_move.py:0
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_line__recurring_amount
 msgid "Amount"
@@ -323,7 +343,6 @@ msgstr "Tudo o que a equipa deve saber sobre este aluguer…"
 
 #. module: fleet_rental
 #. odoo-javascript
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/static/src/xml/attachment_preview.xml:0
 #: code:addons/fleet_rental/static/src/xml/attachment_preview.xml:0
 msgid "Attach"
 msgstr "Anexar"
@@ -350,9 +369,8 @@ msgid "Birthplace"
 msgstr "Local de nascimento"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_form
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_form
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_form
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
 msgid "Booking"
 msgstr "Reserva"
 
@@ -487,6 +505,7 @@ msgstr "O número de chassis já existe!"
 #. module: fleet_rental
 #: model:ir.model.fields.selection,name:fleet_rental.selection__car_rental_contract__state__checking
 #: model:ir.model.fields.selection,name:fleet_rental.selection__report_fleet_rental__state__checking
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 msgid "Checking"
 msgstr "Verificar"
 
@@ -502,8 +521,11 @@ msgstr "Número da lista de verificação"
 
 #. module: fleet_rental
 #: model_terms:ir.actions.act_window,help:fleet_rental.action_fleet_car_tools
-msgid "Child seats, GPS, snow chains… charged once or per day on the contracts."
-msgstr "Cadeiras de criança, GPS, correntes de neve… cobrados uma vez ou por dia nos contratos."
+msgid ""
+"Child seats, GPS, snow chains… charged once or per day on the contracts."
+msgstr ""
+"Cadeiras de criança, GPS, correntes de neve… cobrados uma vez ou por dia nos"
+" contratos."
 
 #. module: fleet_rental
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__company_id
@@ -525,12 +547,12 @@ msgid "Company this record owns"
 msgstr "Empresa que gere este aluguer"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_form
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
 msgid "Complete drop-off"
 msgstr "Concluir devolução"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_form
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
 msgid "Complete pickup"
 msgstr "Concluir levantamento"
 
@@ -603,7 +625,6 @@ msgstr "Moeda"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__customer_id
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_reserved__customer_id
@@ -615,21 +636,28 @@ msgstr "Cliente"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Customer Mobile"
 msgstr "Telemóvel do cliente"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Customer Phone"
 msgstr "Telefone do cliente"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_form
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_form
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__customer_mobile
+msgid "Customer mobile"
+msgstr "Telemóvel do cliente"
+
+#. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__customer_phone
+msgid "Customer phone"
+msgstr "Telefone do cliente"
+
+#. module: fleet_rental
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
 msgid "Customer signature"
 msgstr "Assinatura do cliente"
 
@@ -666,20 +694,13 @@ msgid "Damage cost"
 msgstr "Custo de danos"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_form
-msgid "Damage, missing items, anything to report…"
-msgstr "Danos, objetos em falta, tudo o que houver a relatar…"
-
-#. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Damage/Tools missing cost"
 msgstr "Custo de danos/acessórios em falta"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/account_move.py:0
 #: code:addons/fleet_rental/models/account_move.py:0
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_line__date_today
 msgid "Date"
@@ -702,21 +723,18 @@ msgid "Date of birth"
 msgstr "Data de nascimento"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_search
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_search
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 msgid "Day"
 msgstr "Dia"
 
 #. module: fleet_rental
 #. odoo-javascript
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/static/src/xml/attachment_preview.xml:0
 #: code:addons/fleet_rental/static/src/xml/attachment_preview.xml:0
 msgid "Delete"
 msgstr "Eliminar"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Deposit"
 msgstr "Caução"
@@ -771,14 +789,12 @@ msgstr "Concluido"
 
 #. module: fleet_rental
 #. odoo-javascript
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/static/src/xml/attachment_preview.xml:0
 #: code:addons/fleet_rental/static/src/xml/attachment_preview.xml:0
 msgid "Download"
 msgstr "Transferir"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__driver_id
 msgid "Driver"
@@ -786,16 +802,24 @@ msgstr "Condutor"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Driver Mobile"
 msgstr "Telemóvel do condutor"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Driver Phone"
+msgstr "Telefone do condutor"
+
+#. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__driver_mobile
+msgid "Driver mobile"
+msgstr "Telemóvel do condutor"
+
+#. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__driver_phone
+msgid "Driver phone"
 msgstr "Telefone do condutor"
 
 #. module: fleet_rental
@@ -805,14 +829,13 @@ msgstr "Carta de condução"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Drop off"
 msgstr "Devolução"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_form
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_form
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
 msgid "Drop-off"
 msgstr "Devolução"
 
@@ -838,13 +861,6 @@ msgid "Drop-off unit"
 msgstr "Unidade (devolução)"
 
 #. module: fleet_rental
-#: model:ir.actions.act_window,name:fleet_rental.action_car_rental_contract_dropoff
-#: model:ir.ui.menu,name:fleet_rental.menu_car_rental_contract_dropoff
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_search
-msgid "Drop-offs"
-msgstr "Devoluções"
-
-#. module: fleet_rental
 #: model:res.groups,name:fleet_rental.fleet_car_rental_group_limited
 msgid "Dropoff/Pickup User"
 msgstr "Utilizador de levantamentos/devoluções"
@@ -863,6 +879,12 @@ msgstr "Data de vencimento"
 #: model:ir.model.fields,help:fleet_rental.field_car_rental_line__date_due
 msgid "Due date "
 msgstr "Data de vencimento"
+
+#. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/fuel_slider.xml:0
+msgid "E"
+msgstr "V"
 
 #. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.res_config_settings_view_form
@@ -910,6 +932,12 @@ msgid "Extra Driver"
 msgstr "Condutor adicional"
 
 #. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/fuel_slider.xml:0
+msgid "F"
+msgstr "C"
+
+#. module: fleet_rental
 #: model:ir.model.fields,help:fleet_rental.field_car_rental_contract__line_tools
 msgid "Facilities/Accessories, That should verify when closing the contract."
 msgstr "Equipamentos/acessórios a verificar no fecho do contrato."
@@ -931,14 +959,12 @@ msgstr "Fatura do primeiro pagamento"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/account_move.py:0
 #: code:addons/fleet_rental/models/account_move.py:0
 msgid "First Payment Received!"
 msgstr "Primeiro pagamento recebido!"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/calendar_event.py:0
 #: code:addons/fleet_rental/models/calendar_event.py:0
 msgid "First you have to specify the date of the invitation."
 msgstr "Primeiro tem de indicar a data do convite."
@@ -1019,9 +1045,14 @@ msgid "Handle Pickup"
 msgstr "Levantar"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_calendar
-msgid "Handovers"
-msgstr "Entregas"
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__handover_handler
+msgid "Handler"
+msgstr "Responsável"
+
+#. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__handover_date
+msgid "Handover"
+msgstr "Entrega/recolha"
 
 #. module: fleet_rental
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__has_message
@@ -1030,10 +1061,13 @@ msgstr "Tem mensagem"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/account_move.py:0
 #: code:addons/fleet_rental/models/account_move.py:0
-msgid "Hi %s, this is to notify that your first payment has been received. Please find the details below:"
-msgstr "Olá %s, informamos que o seu primeiro pagamento foi recebido. Seguem os detalhes:"
+msgid ""
+"Hi %s, this is to notify that your first payment has been received. Please "
+"find the details below:"
+msgstr ""
+"Olá %s, informamos que o seu primeiro pagamento foi recebido. Seguem os "
+"detalhes:"
 
 #. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.res_config_settings_view_form
@@ -1126,7 +1160,6 @@ msgstr "Informação do pagamento"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 #: model:ir.model.fields.selection,name:fleet_rental.selection__car_rental_contract__state__invoice
 #: model:ir.model.fields.selection,name:fleet_rental.selection__report_fleet_rental__state__invoice
@@ -1140,7 +1173,6 @@ msgstr "ID da fatura"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/account_move.py:0
 #: code:addons/fleet_rental/models/account_move.py:0
 msgid "Invoice Number"
 msgstr "Número da fatura"
@@ -1257,7 +1289,7 @@ msgid "Last Updated on"
 msgstr "Última atualização em"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_search
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 msgid "Late"
 msgstr "Atrasados"
 
@@ -1296,6 +1328,11 @@ msgid "License until"
 msgstr "Carta válida até"
 
 #. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__handover_location
+msgid "Location"
+msgstr "Local"
+
+#. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_form
 msgid "Mark as Returned"
 msgstr "Marcar como devolvido"
@@ -1311,8 +1348,7 @@ msgid "Messages"
 msgstr "Mensagens"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_search
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_search
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 msgid "Mine"
 msgstr "Meus"
 
@@ -1342,8 +1378,7 @@ msgid "Name of the car rental tool"
 msgstr "Nome do extra"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_search
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_search
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 msgid "Next 7 days"
 msgstr "Próximos 7 dias"
 
@@ -1354,18 +1389,7 @@ msgid "No"
 msgstr "Nenhum"
 
 #. module: fleet_rental
-#: model_terms:ir.actions.act_window,help:fleet_rental.action_car_rental_contract_dropoff
-msgid "No drop-off here"
-msgstr "Nenhuma devolução aqui"
-
-#. module: fleet_rental
-#: model_terms:ir.actions.act_window,help:fleet_rental.action_car_rental_contract_pickup
-msgid "No pickup here"
-msgstr "Nenhum levantamento aqui"
-
-#. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid ""
 "No price band covers %(days)s days for vehicle %(vehicle)s. Add one to the "
@@ -1385,11 +1409,21 @@ msgid "Normal User"
 msgstr "Utilizador normal"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_form
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_form
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_form
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
 msgid "Notes"
 msgstr "Notas"
+
+#. module: fleet_rental
+#: model_terms:ir.actions.act_window,help:fleet_rental.action_car_rental_contract_handover
+msgid "Nothing to hand over today"
+msgstr "Nada para entregar ou recolher hoje"
+
+#. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/handover_datetime.xml:0
+msgid "Now"
+msgstr "Agora"
 
 #. module: fleet_rental
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__message_needaction_counter
@@ -1423,7 +1457,6 @@ msgstr "Número de mensagens com erro de entrega"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Obs"
 msgstr "Obs."
@@ -1445,7 +1478,6 @@ msgstr "1 vez"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Only rental users can do this."
 msgstr "Só os utilizadores de alugueres podem fazer isto."
@@ -1462,7 +1494,6 @@ msgstr "Pagar"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/account_move.py:0
 #: code:addons/fleet_rental/models/account_move.py:0
 msgid "Payment Received: %s"
 msgstr "Pagamento recebido: %s"
@@ -1493,8 +1524,7 @@ msgid "Petrol"
 msgstr "Gasolina"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_form
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_form
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
 msgid "Photos"
 msgstr "Fotografias"
 
@@ -1509,7 +1539,6 @@ msgstr ""
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Pick up"
 msgstr "Levantamento"
@@ -1521,12 +1550,13 @@ msgstr "Levantado em"
 
 #. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_form
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_form
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
 msgid "Pickup"
 msgstr "Levantamento"
 
 #. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_form
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
 msgid "Pickup & Drop-off"
 msgstr "Levantamento e devolução"
 
@@ -1553,17 +1583,21 @@ msgstr "Levantamento amanhã: {{ object.name }}"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
-msgid "Pickup/Dropoff users can only change the pick-up and drop-off details (not allowed: %s)."
-msgstr "Os utilizadores de levantamentos/devoluções só podem alterar os dados do levantamento e da devolução (não permitido: %s)."
+msgid ""
+"Pickup/Dropoff users can only change the pick-up and drop-off details (not "
+"allowed: %s)."
+msgstr ""
+"Os utilizadores de levantamentos/devoluções só podem alterar os dados do "
+"levantamento e da devolução (não permitido: %s)."
 
 #. module: fleet_rental
-#: model:ir.actions.act_window,name:fleet_rental.action_car_rental_contract_pickup
-#: model:ir.ui.menu,name:fleet_rental.menu_car_rental_contract_pickup
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_search
-msgid "Pickups"
-msgstr "Entrega de Viatura(s)"
+#: model:ir.actions.act_window,name:fleet_rental.action_car_rental_contract_handover
+#: model:ir.ui.menu,name:fleet_rental.menu_car_rental_contract_handover
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_calendar
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
+msgid "Pickups & Drop-offs"
+msgstr "Entregas e recolhas"
 
 #. module: fleet_rental
 #: model:ir.model.fields,help:fleet_rental.field_car_rental_contract__attachment_dropoff_ids
@@ -1577,14 +1611,12 @@ msgstr "Fotografias tiradas no levantamento"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Please choose a date later than %s"
 msgstr "Escolha uma data posterior a %s"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Please define income account for this product: \"%(name)s\" (id:%(id)d)."
 msgstr "Defina a conta de receita deste produto: \"%(name)s\" (id:%(id)d)."
@@ -1597,7 +1629,6 @@ msgstr "Preencha primeiro %s."
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Please select the valid end date."
 msgstr "Escolha uma data de fim válida."
@@ -1611,21 +1642,18 @@ msgstr "Preço"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_vehicle_cost.py:0
 #: code:addons/fleet_rental/models/car_rental_vehicle_cost.py:0
 msgid "Price band %(band)s overlaps band %(other)s."
 msgstr "O escalão de preço %(band)s sobrepõe-se ao escalão %(other)s."
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_vehicle_cost.py:0
 #: code:addons/fleet_rental/models/car_rental_vehicle_cost.py:0
 msgid "Price band %s: 'From day' is after 'To day'."
 msgstr "Escalão de preço %s: o 'dia inicial' é posterior ao 'dia final'."
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_vehicle_cost.py:0
 #: code:addons/fleet_rental/models/car_rental_vehicle_cost.py:0
 msgid "Price band %s: 'From day' must be 1 or more."
 msgstr "Escalão de preço %s: o 'dia inicial' tem de ser 1 ou mais."
@@ -1657,7 +1685,8 @@ msgstr "Produto usado nas linhas das faturas de aluguer."
 
 #. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.res_config_settings_view_form
-msgid "Put pickups and drop-offs in the Calendar of the people who handle them."
+msgid ""
+"Put pickups and drop-offs in the Calendar of the people who handle them."
 msgstr "Colocar levantamentos e devoluções no calendário de quem os trata."
 
 #. module: fleet_rental
@@ -1824,8 +1853,11 @@ msgstr "Contrato de aluguer a que esta fatura pertence"
 
 #. module: fleet_rental
 #: model:mail.template,subject:fleet_rental.mail_template_quote
-msgid "Rental quote for {{ object.car_description or object.vehicle_id.name }}"
-msgstr "Orçamento de aluguer para {{ object.car_description or object.vehicle_id.name }}"
+msgid ""
+"Rental quote for {{ object.car_description or object.vehicle_id.name }}"
+msgstr ""
+"Orçamento de aluguer para {{ object.car_description or "
+"object.vehicle_id.name }}"
 
 #. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.res_config_settings_view_form
@@ -1839,8 +1871,12 @@ msgstr "Alugueres"
 
 #. module: fleet_rental
 #: model:mail.template,subject:fleet_rental.mail_template_reserved
-msgid "Reservation {{ object.name }} for {{ object.car_description or object.vehicle_id.name }}"
-msgstr "Reserva {{ object.name }} para {{ object.car_description or object.vehicle_id.name }}"
+msgid ""
+"Reservation {{ object.name }} for {{ object.car_description or "
+"object.vehicle_id.name }}"
+msgstr ""
+"Reserva {{ object.name }} para {{ object.car_description or "
+"object.vehicle_id.name }}"
 
 #. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_form
@@ -1855,6 +1891,7 @@ msgstr "PDF da reserva"
 #. module: fleet_rental
 #: model:ir.model.fields.selection,name:fleet_rental.selection__car_rental_contract__state__reserved
 #: model:ir.model.fields.selection,name:fleet_rental.selection__report_fleet_rental__state__reserved
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_search
 msgid "Reserved"
 msgstr "Reservado"
@@ -1887,9 +1924,13 @@ msgid "Reserved Time"
 msgstr "Período reservado"
 
 #. module: fleet_rental
-#: model_terms:ir.actions.act_window,help:fleet_rental.action_car_rental_contract_pickup
-msgid "Reserved bookings you hand over appear here. Remove the \"Today\" filter to see the next ones."
-msgstr "As reservas que vai entregar aparecem aqui. Retire o filtro \"Hoje\" para ver as próximas."
+#: model_terms:ir.actions.act_window,help:fleet_rental.action_car_rental_contract_handover
+msgid ""
+"Reserved cars to deliver and running rentals coming back appear here.\n"
+"               Remove the \"Today\" filter to see the next ones."
+msgstr ""
+"Aqui aparecem os carros reservados a entregar e os alugueres a decorrer que vão regressar.\n"
+"               Remova o filtro \"Hoje\" para ver os seguintes."
 
 #. module: fleet_rental
 #: model:ir.model.fields,help:fleet_rental.field_fleet_vehicle__rental_reserved_time
@@ -1914,14 +1955,10 @@ msgstr "Receita dos alugueres por veículo, cliente e período."
 #. module: fleet_rental
 #: model:ir.model.fields.selection,name:fleet_rental.selection__car_rental_contract__state__running
 #: model:ir.model.fields.selection,name:fleet_rental.selection__report_fleet_rental__state__running
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_search
 msgid "Running"
 msgstr "Em curso"
-
-#. module: fleet_rental
-#: model_terms:ir.actions.act_window,help:fleet_rental.action_car_rental_contract_dropoff
-msgid "Running rentals coming back appear here. Remove the \"Today\" filter to see the next ones."
-msgstr "Os alugueres em curso a devolver aparecem aqui. Retire o filtro \"Hoje\" para ver as próximas."
 
 #. module: fleet_rental
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__message_has_sms_error
@@ -1939,9 +1976,9 @@ msgid "Salesperson"
 msgstr "Comercial"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_form
-msgid "Scratches, missing items, anything to report…"
-msgstr "Riscos, objetos em falta, tudo o que houver a relatar…"
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
+msgid "Scratches, damage, missing items, anything to report…"
+msgstr "Riscos, danos, itens em falta, tudo o que houver a registar…"
 
 #. module: fleet_rental
 #: model:ir.model.fields,help:fleet_rental.field_car_rental_contract__car_deposit
@@ -2020,7 +2057,6 @@ msgstr "Eliminado"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "Sorry, this vehicle is already booked by another customer."
 msgstr "Lamentamos, este veículo já está reservado por outro cliente."
@@ -2057,6 +2093,7 @@ msgid "State"
 msgstr "Estado"
 
 #. module: fleet_rental
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_search
 msgid "Status"
 msgstr "Estado"
@@ -2114,8 +2151,7 @@ msgid "To day"
 msgstr "até"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_search
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_search
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 msgid "Today"
 msgstr "Hoje"
 
@@ -2131,8 +2167,7 @@ msgid "Tolerance delay"
 msgstr "Tempo de tolerância"
 
 #. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_search
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_search
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 msgid "Tomorrow"
 msgstr "Amanhã"
 
@@ -2160,8 +2195,12 @@ msgstr "Total (acessórios)"
 
 #. module: fleet_rental
 #: model:ir.model.fields,help:fleet_rental.field_car_rental_contract__first_payment
-msgid "Transaction/Office/Contract charge amount, paid by the customer on top of the recurring payments"
-msgstr "Valor inicial a cobrar pelo contrato, deve ser pago pelo cliente para além dos outros valores de aluguer"
+msgid ""
+"Transaction/Office/Contract charge amount, paid by the customer on top of "
+"the recurring payments"
+msgstr ""
+"Valor inicial a cobrar pelo contrato, deve ser pago pelo cliente para além "
+"dos outros valores de aluguer"
 
 #. module: fleet_rental
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__meters_pickup_unit
@@ -2170,14 +2209,12 @@ msgstr "Unidade"
 
 #. module: fleet_rental
 #. odoo-javascript
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/static/src/xml/attachment_preview.xml:0
 #: code:addons/fleet_rental/static/src/xml/attachment_preview.xml:0
 msgid "Uploaded"
 msgstr "Carregado"
 
 #. module: fleet_rental
 #. odoo-javascript
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/static/src/xml/attachment_preview.xml:0
 #: code:addons/fleet_rental/static/src/xml/attachment_preview.xml:0
 msgid "Uploading"
 msgstr "A carregar"
@@ -2190,14 +2227,12 @@ msgstr "Valor do km extra"
 
 #. module: fleet_rental
 #. odoo-python
-#: code:addons/fleet_rental/dist/unzipped/fleet_rental/models/car_rental_contract.py:0
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 #: model:ir.model,name:fleet_rental.model_fleet_vehicle
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__vehicle_id
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_vehicle_cost__vehicle_id
 #: model:ir.model.fields,field_description:fleet_rental.field_report_fleet_rental__vehicle_id
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_search
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_search
+#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_search
 msgid "Vehicle"
 msgstr "Veículo"
@@ -2245,6 +2280,11 @@ msgid "Weekly"
 msgstr "Semanal"
 
 #. module: fleet_rental
+#: model:ir.model.fields,help:fleet_rental.field_car_rental_contract__handover_date
+msgid "When the staff act: the start while reserved, the end afterwards"
+msgstr "Quando a equipa atua: o início enquanto reservado, depois o fim"
+
+#. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_tools_view_form
 msgid "e.g. Child seat"
 msgstr "p. ex. Cadeira de criança"
@@ -2271,53 +2311,3 @@ msgstr "os km na devolução (pelo menos %s)"
 #: code:addons/fleet_rental/models/car_rental_contract.py:0
 msgid "the km at pickup"
 msgstr "os km no levantamento"
-
-#. module: fleet_rental
-#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__customer_phone
-msgid "Customer phone"
-msgstr "Telefone do cliente"
-
-#. module: fleet_rental
-#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__customer_mobile
-msgid "Customer mobile"
-msgstr "Telemóvel do cliente"
-
-#. module: fleet_rental
-#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__driver_phone
-msgid "Driver phone"
-msgstr "Telefone do condutor"
-
-#. module: fleet_rental
-#: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__driver_mobile
-msgid "Driver mobile"
-msgstr "Telemóvel do condutor"
-
-#. module: fleet_rental
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_pickup_form
-#: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_dropoff_form
-msgid "Location"
-msgstr "Local"
-
-#. module: fleet_rental
-#. odoo-javascript
-#: code:addons/fleet_rental/static/src/xml/attachment_preview.xml:0
-msgid "Add photo"
-msgstr "Adicionar foto"
-
-#. module: fleet_rental
-#. odoo-javascript
-#: code:addons/fleet_rental/static/src/xml/fuel_slider.xml:0
-msgid "E"
-msgstr "V"
-
-#. module: fleet_rental
-#. odoo-javascript
-#: code:addons/fleet_rental/static/src/xml/fuel_slider.xml:0
-msgid "F"
-msgstr "C"
-
-#. module: fleet_rental
-#. odoo-javascript
-#: code:addons/fleet_rental/static/src/xml/handover_datetime.xml:0
-msgid "Now"
-msgstr "Agora"

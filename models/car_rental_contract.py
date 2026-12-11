@@ -143,6 +143,12 @@ class CarRentalContract(models.Model):
                                       help="Start date of contract")
     rent_end_date = fields.Datetime(string="Rent End Date", required=True, tracking=True,
                                     help="End date of contract")
+    handover_date = fields.Datetime(
+        string="Handover", compute='_compute_handover_date', store=True,
+        help="When the staff act: the start while reserved, the end afterwards")
+    handover_location = fields.Char(string="Location", compute='_compute_handover_party')
+    handover_handler = fields.Many2one('res.partner', string="Handler",
+                                       compute='_compute_handover_party')
     rent_start_date_locale = fields.Char(compute='_compute_dates_locale',
                                          string="Rent Start Date (locale)")
     rent_end_date_locale = fields.Char(compute='_compute_dates_locale',
@@ -247,6 +253,19 @@ class CarRentalContract(models.Model):
                 self.env, contract.rent_start_date, dt_format=False)
             contract.rent_end_date_locale = format_datetime(
                 self.env, contract.rent_end_date, dt_format=False)
+
+    @api.depends('state', 'rent_start_date', 'rent_end_date')
+    def _compute_handover_date(self):
+        for contract in self:
+            contract.handover_date = (contract.rent_start_date if contract.state in ('draft', 'reserved')
+                                      else contract.rent_end_date)
+
+    @api.depends('state', 'pickup_location', 'dropoff_location', 'handle_pickup', 'handle_dropoff')
+    def _compute_handover_party(self):
+        for contract in self:
+            pickup = contract.state in ('draft', 'reserved')
+            contract.handover_location = contract.pickup_location if pickup else contract.dropoff_location
+            contract.handover_handler = contract.handle_pickup if pickup else contract.handle_dropoff
 
     @api.depends('rent_start_date', 'rent_end_date')
     def _compute_contract_days(self):

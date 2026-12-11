@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pickups & drop-offs: the one screen the staff use on their phone at the car.
+    A contract shows here from Reserved (pickup) through Running (drop-off) until
+    the back office verifies it (Checking). Single-column form: the booking
+    read-only on top, then what they record for the current step.
+-->
+<odoo>
+
+    <record id="car_rental_contract_handover_kanban" model="ir.ui.view">
+        <field name="name">car.rental.contract.handover.kanban</field>
+        <field name="model">car.rental.contract</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <kanban create="0" delete="0" default_order="handover_date" class="o_kanban_mobile">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center gap-2">
+                            <field name="image" widget="image" options="{'size': [48, 48]}"/>
+                            <div class="flex-grow-1 text-truncate">
+                                <field name="vehicle_id" class="fw-bold fs-5"/>
+                                <field name="customer_id" class="d-block"/>
+                            </div>
+                            <field name="state" widget="badge"
+                                   decoration-info="state == 'reserved'"
+                                   decoration-success="state == 'running'"
+                                   decoration-warning="state == 'checking'"/>
+                        </div>
+                        <div class="mt-1">
+                            <i class="fa fa-clock-o me-1" title="When"/>
+                            <field name="handover_date"/>
+                        </div>
+                        <div>
+                            <i class="fa fa-map-marker me-1" title="Location"/>
+                            <field name="handover_location"/>
+                        </div>
+                        <footer>
+                            <field name="name" class="text-muted small"/>
+                            <field name="handover_handler" widget="many2one_avatar" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="car_rental_contract_handover_list" model="ir.ui.view">
+        <field name="name">car.rental.contract.handover.list</field>
+        <field name="model">car.rental.contract</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" default_order="handover_date">
+                <field name="handover_date"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'reserved'"
+                       decoration-success="state == 'running'"
+                       decoration-warning="state == 'checking'"/>
+                <field name="vehicle_id"/>
+                <field name="customer_id"/>
+                <field name="driver_id" optional="hide"/>
+                <field name="handover_location"/>
+                <field name="handover_handler" widget="many2one_avatar" optional="show"/>
+                <field name="name" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="car_rental_contract_handover_calendar" model="ir.ui.view">
+        <field name="name">car.rental.contract.handover.calendar</field>
+        <field name="model">car.rental.contract</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <calendar string="Pickups &amp; Drop-offs" mode="week" date_start="rent_start_date"
+                      date_stop="rent_end_date" color="vehicle_id" event_limit="5"
+                      quick_create="0" create="0" delete="0">
+                <field name="vehicle_id"/>
+                <field name="customer_id"/>
+                <field name="pickup_location"/>
+                <field name="dropoff_location"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="car_rental_contract_handover_search" model="ir.ui.view">
+        <field name="name">car.rental.contract.handover.search</field>
+        <field name="model">car.rental.contract</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <search string="Pickups &amp; Drop-offs">
+                <field name="vehicle_id"/>
+                <field name="customer_id"/>
+                <field name="driver_id"/>
+                <field name="name"/>
+                <filter name="today" string="Today"
+                        domain="[('handover_date', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                                 ('handover_date', '&lt;', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                <filter name="tomorrow" string="Tomorrow"
+                        domain="[('handover_date', '&gt;=', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d')),
+                                 ('handover_date', '&lt;', (context_today() + relativedelta(days=2)).strftime('%Y-%m-%d'))]"/>
+                <filter name="week" string="Next 7 days"
+                        domain="[('handover_date', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                                 ('handover_date', '&lt;', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="late" string="Late"
+                        domain="[('state', 'in', ['reserved', 'running']),
+                                 ('handover_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="reserved" string="Reserved" domain="[('state', '=', 'reserved')]"/>
+                <filter name="running" string="Running" domain="[('state', '=', 'running')]"/>
+                <filter name="checking" string="Checking" domain="[('state', '=', 'checking')]"/>
+                <separator/>
+                <filter name="mine" string="Mine"
+                        domain="['|', ('handle_pickup.user_ids', 'in', [uid]), ('handle_dropoff.user_ids', 'in', [uid])]"/>
+                <group>
+                    <filter name="group_day" string="Day" context="{'group_by': 'handover_date:day'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="car_rental_contract_handover_form" model="ir.ui.view">
+        <field name="name">car.rental.contract.handover.form</field>
+        <field name="model">car.rental.contract</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Pickup &amp; Drop-off" create="0" delete="0" duplicate="0"
+                  class="o_fleet_rental_handover">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="reserved,running,checking"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="vehicle_id" readonly="1" options="{'no_open': True}"/></h1>
+                        <field name="name" readonly="1" class="text-muted"/>
+                    </div>
+                    <div class="o_handover_when">
+                        <div><i class="fa fa-clock-o me-2" title="When"/><field name="handover_date" readonly="1"/></div>
+                        <div><i class="fa fa-map-marker me-2" title="Location"/><field name="handover_location"/></div>
+                    </div>
+                    <group name="booking" string="Booking" class="o_handover_card">
+                        <field name="customer_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="customer_phone" widget="phone" invisible="not customer_phone"/>
+                        <field name="customer_mobile" widget="phone" invisible="not customer_mobile"/>
+                        <field name="driver_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="driver_phone" widget="phone" invisible="not driver_phone"/>
+                        <field name="driver_mobile" widget="phone" invisible="not driver_mobile"/>
+                        <field name="driver_extra_id" readonly="1" options="{'no_open': True}"
+                               invisible="not driver_extra_id"/>
+                        <field name="rent_end_date" readonly="1" invisible="state != 'reserved'"/>
+                        <field name="dropoff_location" readonly="1" invisible="state != 'reserved'"/>
+                        <field name="list_line_tools" readonly="1"/>
+                        <field name="car_deposit" readonly="1" invisible="state != 'reserved'"/>
+                    </group>
+                    <!-- Running: what they record now, then the pickup to compare with. -->
+                    <group name="dropoff" string="Drop-off" invisible="state == 'reserved'">
+                        <field name="rent_dropoff_date" widget="fleet_rental_handover_datetime"
+                               readonly="state != 'running'"/>
+                        <label for="meters_dropoff_value"/>
+                        <div class="o_row">
+                            <field name="meters_dropoff_value" class="o_handover_km"
+                                   options="{'type': 'number', 'digits': [7, 0]}"
+                                   readonly="state != 'running'"/>
+                            <field name="meters_dropoff_unit" readonly="1" nolabel="1"/>
+                        </div>
+                        <field name="fuel_tunk_dropoff" widget="fleet_rental_fuel_slider"
+                               readonly="state != 'running'"/>
+                    </group>
+                    <group name="pickup" string="Pickup">
+                        <field name="rent_pickup_date" widget="fleet_rental_handover_datetime"
+                               readonly="state != 'reserved'"/>
+                        <label for="meters_pickup_value"/>
+                        <div class="o_row">
+                            <field name="meters_pickup_value" class="o_handover_km"
+                                   options="{'type': 'number', 'digits': [7, 0]}"
+                                   readonly="state != 'reserved'"/>
+                            <field name="meters_pickup_unit" readonly="1" nolabel="1"/>
+                        </div>
+                        <field name="fuel_tunk_pickup" widget="fleet_rental_fuel_slider"
+                               readonly="state != 'reserved'"/>
+                    </group>
+                    <group name="photos" string="Photos">
+                        <field name="attachment_pickup_ids" nolabel="1" colspan="2"
+                               widget="fleet_rental_attachment_preview"
+                               options="{'accepted_file_extensions': 'image/*'}"
+                               invisible="state != 'reserved'"/>
+                        <field name="attachment_dropoff_ids" nolabel="1" colspan="2"
+                               widget="fleet_rental_attachment_preview"
+                               options="{'accepted_file_extensions': 'image/*'}"
+                               invisible="state == 'reserved'" readonly="state != 'running'"/>
+                    </group>
+                    <group name="signature" string="Customer signature">
+                        <field name="signature_pickup" nolabel="1" colspan="2" widget="signature"
+                               options="{'full_name': 'driver_id'}" invisible="state != 'reserved'"/>
+                        <field name="signature_dropoff" nolabel="1" colspan="2" widget="signature"
+                               options="{'full_name': 'driver_id'}"
+                               invisible="state == 'reserved'" readonly="state != 'running'"/>
+                    </group>
+                    <group name="notes" string="Notes">
+                        <field name="notes" nolabel="1" colspan="2" readonly="state == 'checking'"
+                               placeholder="Scratches, damage, missing items, anything to report…"/>
+                    </group>
+                    <div class="o_handover_complete" invisible="state not in ('reserved', 'running')">
+                        <button name="action_complete_pickup" type="object" string="Complete pickup"
+                                class="btn btn-primary btn-lg w-100" invisible="state != 'reserved'"/>
+                        <button name="action_complete_dropoff" type="object" string="Complete drop-off"
+                                class="btn btn-primary btn-lg w-100" invisible="state != 'running'"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_car_rental_contract_handover" model="ir.actions.act_window">
+        <field name="name">Pickups &amp; Drop-offs</field>
+        <field name="res_model">car.rental.contract</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('car_rental_contract_handover_kanban')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('car_rental_contract_handover_list')}),
+            Command.create({'view_mode': 'calendar', 'view_id': ref('car_rental_contract_handover_calendar')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('car_rental_contract_handover_form')})]"/>
+        <field name="search_view_id" ref="car_rental_contract_handover_search"/>
+        <field name="domain">[('state', 'in', ['reserved', 'running', 'checking'])]</field>
+        <field name="context">{'search_default_today': 1, 'search_default_reserved': 1, 'search_default_running': 1}</field>
+        <field name="groups_id" eval="[Command.set([ref('fleet_rental.fleet_car_rental_group_limited')])]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to hand over today</p>
+            <p>Reserved cars to deliver and running rentals coming back appear here.
+               Remove the "Today" filter to see the next ones.</p>
+        </field>
+    </record>
+
+    <!-- Rental users and managers see every contract here; Pickup/Dropoff users
+         only the ones they handle (record rule). -->
+    <menuitem id="menu_car_rental_contract_handover" parent="menu_car_parent" name="Pickups &amp; Drop-offs"
+              groups="fleet_rental.fleet_car_rental_group_limited"
+              action="action_car_rental_contract_handover" sequence="2"/>
+</odoo>

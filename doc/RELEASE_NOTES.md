@@ -3,9 +3,11 @@
 #### 27.11.2026
 #### Version 18.0.2.1.0
 #### UX refresh for Odoo 18
-- Pickups and Drop-offs screens for the staff on their phone: cards for
-  today's handovers, single-column forms with the booking on top, km, fuel,
-  camera photos and the customer's signature.
+- One "Pickups & Drop-offs" screen for the staff on their phone: today's
+  reserved and running contracts by default, kept until the back office
+  verifies them; single-column form with the booking on top, km, fuel slider,
+  camera photos and the customer's signature. Pickup/Dropoff users see only
+  the contracts they handle.
 - New "Complete pickup" (starts the rental) and "Complete drop-off" (moves the
   contract to Checking) buttons, usable by the Pickup/Dropoff users.
 - Drop-off now records km, photos and the customer's signature.

@@ -48,6 +48,15 @@ class TestSecurity(FleetRentalCommon):
         visible = self.env['car.rental.contract'].with_user(self.user_limited).search([])
         self.assertEqual(visible, self.mine)
 
+    def test_limited_sees_own_until_verified(self):
+        """Pickup/Dropoff users keep seeing their contracts while the back office
+        checks them, and lose them once verified."""
+        Contract = self.env['car.rental.contract'].with_user(self.user_limited)
+        self.mine.force_checking()
+        self.assertEqual(Contract.search([]), self.mine)
+        self.mine.state = 'invoice'
+        self.assertFalse(Contract.search([]))
+
     def test_normal_sees_all(self):
         visible = self.env['car.rental.contract'].with_user(self.user_normal).search([])
         self.assertEqual(visible & self.all_contracts, self.all_contracts)

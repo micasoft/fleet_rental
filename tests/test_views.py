@@ -3,14 +3,16 @@ from datetime import timedelta
 
 from lxml import etree
 
-from odoo import fields
+from odoo import Command, fields
+from odoo.osv import expression
 from odoo.tests import Form, tagged
 
 from .common import FleetRentalCommon
 
 PNG = base64.b64encode(b'\x89PNG\r\n\x1a\n')
-PICKUP_SEARCH = 'fleet_rental.car_rental_contract_pickup_search'
-DROPOFF_SEARCH = 'fleet_rental.car_rental_contract_dropoff_search'
+HANDOVER_ACTION = 'fleet_rental.action_car_rental_contract_handover'
+HANDOVER_FORM = 'fleet_rental.car_rental_contract_handover_form'
+HANDOVER_SEARCH = 'fleet_rental.car_rental_contract_handover_search'
 
 
 @tagged('post_install', '-at_install', 'fleet_rental')
@@ -33,30 +35,48 @@ class TestViews(FleetRentalCommon):
             views, {'load_filters': True, 'action_id': action.id})
         return action, result
 
-    # -- pickup / drop-off (phone) ------------------------------------------------
+    # -- handovers (phone) -------------------------------------------------------
 
-    def test_staff_actions_load_for_limited_user(self):
-        for xmlid in ('fleet_rental.action_car_rental_contract_pickup',
-                      'fleet_rental.action_car_rental_contract_dropoff'):
-            with self.subTest(action=xmlid):
-                action, result = self.action_views(xmlid, self.user_limited)
-                self.assertEqual(action.view_mode.split(',')[0], 'kanban')
-                self.assertIn('kanban', result['views'])
-                self.assertIn('search', result['views'])
+    def test_handover_action_loads_for_limited_user(self):
+        action, result = self.action_views(HANDOVER_ACTION, self.user_limited)
+        self.assertEqual(action.view_mode.split(',')[0], 'kanban')
+        self.assertIn('kanban', result['views'])
+        self.assertIn('search', result['views'])
+        self.assertEqual(action.domain, "[('state', 'in', ['reserved', 'running', 'checking'])]")
+        for default in ('today', 'reserved', 'running'):
+            self.assertIn(f"'search_default_{default}': 1", action.context)
+        self.assertNotIn('search_default_checking', action.context)
+
+    def test_one_handover_screen(self):
+        """The separate pickup and drop-off screens are gone."""
+        for xmlid in ('action_car_rental_contract_pickup', 'action_car_rental_contract_dropoff',
+                      'menu_car_rental_contract_pickup', 'menu_car_rental_contract_dropoff',
+                      'car_rental_contract_pickup_form', 'car_rental_contract_dropoff_form',
+                      'car_rental_contract_pickup_search', 'car_rental_contract_dropoff_search',
+                      'car_rental_contract_pickup_kanban', 'car_rental_contract_dropoff_kanban',
+                      'car_rental_contract_pickup_list', 'car_rental_contract_dropoff_list'):
+            with self.subTest(xmlid=xmlid):
+                self.assertFalse(self.env.ref(f'fleet_rental.{xmlid}', raise_if_not_found=False))
+        menu = self.env.ref('fleet_rental.menu_car_rental_contract_handover')
+        self.assertEqual(menu.action, self.env.ref(HANDOVER_ACTION))
 
     def test_pickup_form_as_limited_user(self):
-        with Form(self.contract.with_user(self.user_limited),
-                  view='fleet_rental.car_rental_contract_pickup_form') as form:
+        with Form(self.contract.with_user(self.user_limited), view=HANDOVER_FORM) as form:
             form.meters_pickup_value = 12000
             form.signature_pickup = PNG
         self.assertEqual(self.contract.meters_pickup_value, 12000)
 
     def test_dropoff_form_as_limited_user(self):
         self.contract.action_run()
-        with Form(self.contract.with_user(self.user_limited),
-                  view='fleet_rental.car_rental_contract_dropoff_form') as form:
+        with Form(self.contract.with_user(self.user_limited), view=HANDOVER_FORM) as form:
             form.meters_dropoff_value = 12500
         self.assertEqual(self.contract.meters_dropoff_value, 12500)
+
+    def test_handover_date(self):
+        """The date the staff act on: the start while reserved, then the end."""
+        self.assertEqual(self.contract.handover_date, self.contract.rent_start_date)
+        self.contract.action_run()
+        self.assertEqual(self.contract.handover_date, self.contract.rent_end_date)
 
     def test_contact_phones(self):
         """The staff see the customer's and driver's numbers, to call them."""
@@ -72,57 +92,94 @@ class TestViews(FleetRentalCommon):
             [(view.id, 'form')])['views']['form']['arch']
         return etree.fromstring(arch)
 
-    def test_handover_forms_for_phone(self):
-        """Phone layout: Complete button in the page (not folded in the header),
-        fuel slider, numeric km, tap-to-call numbers shown only when set."""
-        for xmlid, button, km, fuel, state in (
-                ('fleet_rental.car_rental_contract_pickup_form', 'action_complete_pickup',
-                 'meters_pickup_value', 'fuel_tunk_pickup', 'reserved'),
-                ('fleet_rental.car_rental_contract_dropoff_form', 'action_complete_dropoff',
-                 'meters_dropoff_value', 'fuel_tunk_dropoff', 'running')):
-            with self.subTest(form=xmlid):
-                arch = self.form_arch(xmlid)
-                self.assertIn('o_fleet_rental_handover', arch.get('class'))
+    def test_handover_form_for_phone(self):
+        """Phone layout: Complete buttons in the page (not folded in the header),
+        fuel sliders, numeric km, tap-to-call numbers shown only when set."""
+        arch = self.form_arch(HANDOVER_FORM)
+        self.assertIn('o_fleet_rental_handover', arch.get('class'))
+        for button, km, fuel, state in (
+                ('action_complete_pickup', 'meters_pickup_value', 'fuel_tunk_pickup', 'reserved'),
+                ('action_complete_dropoff', 'meters_dropoff_value', 'fuel_tunk_dropoff', 'running')):
+            with self.subTest(button=button):
                 self.assertFalse(arch.xpath(f"//header//button[@name='{button}']"))
                 [complete] = arch.xpath(f"//sheet//button[@name='{button}']")
                 self.assertIn('btn-lg', complete.get('class'))
                 self.assertIn(state, complete.get('invisible'))
-                self.assertEqual(arch.xpath(f"//field[@name='{fuel}']")[0].get('widget'),
-                                 'fleet_rental_fuel_slider')
-                self.assertIn("'type': 'number'",
-                              arch.xpath(f"//field[@name='{km}']")[0].get('options'))
-                for phone in ('customer_phone', 'customer_mobile', 'driver_phone', 'driver_mobile'):
-                    [node] = arch.xpath(f"//field[@name='{phone}']")
-                    self.assertEqual(node.get('widget'), 'phone')
-                    self.assertIn(phone, node.get('invisible'))
+                for node in arch.xpath(f"//field[@name='{fuel}']"):
+                    self.assertEqual(node.get('widget'), 'fleet_rental_fuel_slider')
+                self.assertTrue(any("'type': 'number'" in (node.get('options') or '')
+                                    for node in arch.xpath(f"//field[@name='{km}']")))
+        for phone in ('customer_phone', 'customer_mobile', 'driver_phone', 'driver_mobile'):
+            [node] = arch.xpath(f"//field[@name='{phone}']")
+            self.assertEqual(node.get('widget'), 'phone')
+            self.assertIn(phone, node.get('invisible'))
 
     def test_handover_time_widget(self):
         """Picked up at / Dropped off at: the phone's own picker plus a Now button."""
-        for xmlid, field in (('fleet_rental.car_rental_contract_pickup_form', 'rent_pickup_date'),
-                             ('fleet_rental.car_rental_contract_dropoff_form', 'rent_dropoff_date')):
-            with self.subTest(form=xmlid):
-                [node] = self.form_arch(xmlid).xpath(f"//field[@name='{field}']")
+        arch = self.form_arch(HANDOVER_FORM)
+        for field in ('rent_pickup_date', 'rent_dropoff_date'):
+            with self.subTest(field=field):
+                [node] = arch.xpath(f"//field[@name='{field}']")
                 self.assertEqual(node.get('widget'), 'fleet_rental_handover_datetime')
 
     def test_pickup_form_records_fuel(self):
-        with Form(self.contract.with_user(self.user_limited),
-                  view='fleet_rental.car_rental_contract_pickup_form') as form:
+        with Form(self.contract.with_user(self.user_limited), view=HANDOVER_FORM) as form:
             form.fuel_tunk_pickup = 75
         self.assertEqual(self.contract.fuel_tunk_pickup, 75)
 
-    def test_staff_today_filters(self):
-        now = fields.Datetime.now().replace(hour=12, minute=0, second=0)
-        today = self.make_contract(vehicle_id=self.vehicle2.id, rent_start_date=now,
-                                   rent_end_date=now + timedelta(days=3))
-        tomorrow = self.make_contract(vehicle_id=self.vehicle2.id,
-                                      rent_start_date=now + timedelta(days=4, hours=-12),
-                                      rent_end_date=now + timedelta(days=6))
+    def handovers(self, *filters, user=None):
+        """Contracts the handover screen shows with `filters` on (OR within a
+        group, as the web client does for filters without separator)."""
+        domain = [('state', 'in', ['reserved', 'running', 'checking'])]
+        for group in filters:
+            names = group if isinstance(group, tuple) else (group,)
+            domain = expression.AND([domain, expression.OR(
+                [self.filter_domain(HANDOVER_SEARCH, name, user) for name in names])])
         Contract = self.env['car.rental.contract']
-        pickups = Contract.search(self.filter_domain(PICKUP_SEARCH, 'pickup_today'))
-        self.assertIn(today, pickups)
-        self.assertNotIn(tomorrow, pickups)
-        returns = Contract.search(self.filter_domain(DROPOFF_SEARCH, 'dropoff_today'))
-        self.assertNotIn(today, returns)
+        return (Contract.with_user(user) if user else Contract).search(domain)
+
+    def car(self, plate):
+        return self.env['fleet.vehicle'].create({
+            'model_id': self.model.id, 'owner': self.owner.id, 'license_plate': plate,
+            'company_id': self.company.id,
+            'rental_cost': [Command.create({'day_from': 1, 'day_to': 400, 'cost_per_day': 60})]})
+
+    def handover_contract(self, plate, start, end, state):
+        contract = self.make_contract(vehicle_id=self.car(plate).id,
+                                      rent_start_date=start, rent_end_date=end)
+        contract.action_confirm()
+        if state == 'running':
+            contract.action_run()
+        return contract
+
+    def test_handover_filters(self):
+        now = fields.Datetime.now().replace(hour=12, minute=0, second=0)
+        day = timedelta(days=1)
+        pickup_today = self.handover_contract('HO-01', now, now + 3 * day, 'reserved')
+        pickup_later = self.handover_contract('HO-02', now + 4 * day, now + 6 * day, 'reserved')
+        return_today = self.handover_contract('HO-03', now - 3 * day, now, 'running')
+        late = self.handover_contract('HO-04', now - 10 * day, now - 5 * day, 'running')
+
+        default = self.handovers('today', ('reserved', 'running'))
+        self.assertIn(pickup_today, default)
+        self.assertIn(return_today, default)
+        self.assertNotIn(pickup_later, default)
+        self.assertNotIn(late, default)
+        self.assertIn(pickup_later, self.handovers('week'))
+        self.assertNotIn(pickup_today, self.handovers('tomorrow'))
+        self.assertEqual(self.handovers('late') & (pickup_today | late), late)
+        self.assertEqual(self.handovers('running') & (pickup_today | return_today), return_today)
+        return_today.write({'meters_dropoff_value': 99999})
+        return_today.action_complete_dropoff()
+        self.assertIn(return_today, self.handovers('checking'))
+        self.assertNotIn(return_today, self.handovers('today', ('reserved', 'running')))
+
+    def test_handover_mine_filter(self):
+        mine = self.handovers('mine', user=self.user_limited)
+        self.assertIn(self.contract, mine)
+        self.contract.handle_pickup = self.user_normal.partner_id
+        self.assertIn(self.contract, self.handovers('mine', user=self.user_limited))
+        self.assertNotIn(self.contract, self.handovers('mine', user=self.user_manager))
 
     # -- back office (desktop) ---------------------------------------------------
 
