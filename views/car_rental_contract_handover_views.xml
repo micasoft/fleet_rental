@@ -150,6 +150,7 @@
                         <field name="rent_end_date" readonly="1" invisible="state != 'reserved'"/>
                         <field name="dropoff_location" readonly="1" invisible="state != 'reserved'"/>
                         <field name="list_line_tools" readonly="1"/>
+                        <field name="company_currency_id" invisible="1"/>
                         <field name="car_deposit" readonly="1" invisible="state != 'reserved'"/>
                     </group>
                     <!-- Running: what they record now, then the pickup to compare with. -->

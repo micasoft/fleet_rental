@@ -41,7 +41,6 @@
 /* Readable booking: bigger type, the when/where first */
 .o_fleet_rental_handover .o_form_sheet {
     font-size: 1.05rem;
-    padding-bottom: 5rem; /* room for the sticky Complete button */
 }
 
 .o_fleet_rental_handover .o_handover_when {
@@ -82,7 +81,7 @@
     bottom: 0;
     z-index: 10;
     padding: 0.75rem 0;
-    background: var(--o-view-background-color, #fff);
+    background-color: $o-view-background-color; /* the sheet's, light or dark */
 }
 
 .o_fleet_rental_handover .o_handover_complete .btn {

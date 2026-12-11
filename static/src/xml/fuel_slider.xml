@@ -4,7 +4,8 @@
     <t t-name="fleet_rental.FuelSliderField">
         <div class="o_fuel_slider_field w-100">
             <div class="o_fuel_readout" t-esc="label"/>
-            <input type="range" min="0" max="100" step="5"
+            <input type="range" min="0" max="100" step="any"
+                   t-att-aria-label="ariaLabel"
                    class="form-range o_fuel_slider"
                    t-att-value="value"
                    t-att-disabled="props.readonly"

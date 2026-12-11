@@ -55,7 +55,7 @@ phone (km, fuel, photos, signature), and the rental invoiced through Accounting.
             'fleet_rental/static/src/css/attachment_preview.css',
             'fleet_rental/static/src/js/many2many_preview.js',
             'fleet_rental/static/src/xml/attachment_preview.xml',
-            'fleet_rental/static/src/css/handover.css',
+            'fleet_rental/static/src/css/handover.scss',
             'fleet_rental/static/src/js/fuel_slider.js',
             'fleet_rental/static/src/xml/fuel_slider.xml',
             'fleet_rental/static/src/js/handover_datetime.js',

@@ -14,6 +14,10 @@ export class HandoverDatetimeField extends Component {
     static template = "fleet_rental.HandoverDatetimeField";
     static props = { ...standardFieldProps };
 
+    get ariaLabel() {
+        return this.props.record.fields[this.props.name].string;
+    }
+
     get inputValue() {
         const value = this.props.record.data[this.props.name];
         return value ? value.toFormat(INPUT_FORMAT) : "";

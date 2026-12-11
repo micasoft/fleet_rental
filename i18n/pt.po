@@ -1961,6 +1961,12 @@ msgid "Running"
 msgstr "Em curso"
 
 #. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/handover_datetime.xml:0
+msgid "Set to the current time"
+msgstr "Definir para a hora atual"
+
+#. module: fleet_rental
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "Erro de entrega de SMS"

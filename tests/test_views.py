@@ -6,6 +6,7 @@ from lxml import etree
 from odoo import Command, fields
 from odoo.osv import expression
 from odoo.tests import Form, tagged
+from odoo.tools import file_open
 
 from .common import FleetRentalCommon
 
@@ -113,6 +114,31 @@ class TestViews(FleetRentalCommon):
             [node] = arch.xpath(f"//field[@name='{phone}']")
             self.assertEqual(node.get('widget'), 'phone')
             self.assertIn(phone, node.get('invisible'))
+
+    def test_handover_form_shows_deposit_currency(self):
+        """The deposit reads "500,00 €": the form loads the currency it needs."""
+        view = self.env.ref(HANDOVER_FORM)
+        result = self.env['car.rental.contract'].with_user(self.user_limited).get_views(
+            [(view.id, 'form')])
+        self.assertIn('company_currency_id', result['models']['car.rental.contract']['fields'])
+        self.assertTrue(self.form_arch(HANDOVER_FORM).xpath("//field[@name='company_currency_id']"))
+
+    def test_handover_widgets_accessible(self):
+        """Screen readers get a name for the fuel slider, the time input and
+        the Now button; the slider does not snap an old 73 % to 75 %."""
+        for path, xpaths in (
+                ('fleet_rental/static/src/xml/fuel_slider.xml', ["//input[@type='range']"]),
+                ('fleet_rental/static/src/xml/handover_datetime.xml',
+                 ["//input[@type='datetime-local']", "//button"])):
+            with file_open(path, 'rb') as f:
+                templates = etree.fromstring(f.read())
+            for xpath in xpaths:
+                with self.subTest(path=path, node=xpath):
+                    [node] = templates.xpath(xpath)
+                    self.assertTrue(node.get('aria-label') or node.get('t-att-aria-label'))
+        with file_open('fleet_rental/static/src/xml/fuel_slider.xml', 'rb') as f:
+            [slider] = etree.fromstring(f.read()).xpath("//input[@type='range']")
+        self.assertEqual(slider.get('step'), 'any')
 
     def test_handover_time_widget(self):
         """Picked up at / Dropped off at: the phone's own picker plus a Now button."""

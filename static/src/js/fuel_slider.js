@@ -4,8 +4,8 @@ import { Component } from "@odoo/owl";
 
 /**
  * Fuel level (0-100 %) as a thumb-sized slider, for the pickup and drop-off
- * screens used on a phone. Moves in steps of 5; the readout shows the stored
- * value, so an old 73 reads 73 % until the slider is moved.
+ * screens used on a phone. Dragging stores steps of 5; the input itself has
+ * no step, so an old 73 shows the thumb at 73, matching the readout.
  */
 export class FuelSliderField extends Component {
     static template = "fleet_rental.FuelSliderField";
@@ -19,8 +19,13 @@ export class FuelSliderField extends Component {
         return `${Math.round(this.value)} %`;
     }
 
+    get ariaLabel() {
+        return this.props.record.fields[this.props.name].string;
+    }
+
     onInput(ev) {
-        this.props.record.update({ [this.props.name]: Number(ev.target.value) });
+        const value = Math.round(Number(ev.target.value) / 5) * 5;
+        this.props.record.update({ [this.props.name]: value });
     }
 }
 
