@@ -342,6 +342,11 @@ msgid "Anything the team should know about this rental…"
 msgstr "Tudo o que a equipa deve saber sobre este aluguer…"
 
 #. module: fleet_rental
+#: model_terms:ir.ui.view,arch_db:fleet_rental.res_config_settings_view_form
+msgid "App name"
+msgstr "Nome da app"
+
+#. module: fleet_rental
 #. odoo-javascript
 #: code:addons/fleet_rental/static/src/xml/attachment_preview.xml:0
 msgid "Attach"
@@ -1378,6 +1383,15 @@ msgid "Name of the car rental tool"
 msgstr "Nome do extra"
 
 #. module: fleet_rental
+#: model_terms:ir.ui.view,arch_db:fleet_rental.res_config_settings_view_form
+msgid ""
+"Name under the icon when Odoo is added to a phone's home screen. Empty: the "
+"company name."
+msgstr ""
+"Nome por baixo do ícone quando o Odoo é adicionado ao ecrã principal de um "
+"telemóvel. Vazio: o nome da empresa."
+
+#. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 msgid "Next 7 days"
 msgstr "Próximos 7 dias"
@@ -1483,6 +1497,15 @@ msgid "Only rental users can do this."
 msgstr "Só os utilizadores de alugueres podem fazer isto."
 
 #. module: fleet_rental
+#: model:ir.model.fields,help:fleet_rental.field_res_config_settings__fleet_rental_handover_app_url
+msgid ""
+"Open this link on a phone to install the Pickups & Drop-offs screen as an "
+"app."
+msgstr ""
+"Abra esta ligação num telemóvel para instalar o ecrã de entregas e recolhas "
+"como uma app."
+
+#. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.res_config_settings_view_form
 msgid "Operations"
 msgstr "Operações"
@@ -1522,6 +1545,11 @@ msgstr "Responsavel pelo levantamento da viatura"
 #: model:ir.model.fields.selection,name:fleet_rental.selection__fleet_vehicle__fuel_type__petrol
 msgid "Petrol"
 msgstr "Gasolina"
+
+#. module: fleet_rental
+#: model_terms:ir.ui.view,arch_db:fleet_rental.res_config_settings_view_form
+msgid "Phone app"
+msgstr "App para telemóvel"
 
 #. module: fleet_rental
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_form
@@ -1592,12 +1620,19 @@ msgstr ""
 "levantamento e da devolução (não permitido: %s)."
 
 #. module: fleet_rental
+#. odoo-python
+#: code:addons/fleet_rental/models/res_config_settings.py:0
 #: model:ir.actions.act_window,name:fleet_rental.action_car_rental_contract_handover
 #: model:ir.ui.menu,name:fleet_rental.menu_car_rental_contract_handover
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_calendar
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_handover_search
 msgid "Pickups & Drop-offs"
 msgstr "Entregas e recolhas"
+
+#. module: fleet_rental
+#: model:ir.model.fields,field_description:fleet_rental.field_res_config_settings__fleet_rental_handover_app_url
+msgid "Pickups & Drop-offs app"
+msgstr "App de entregas e recolhas"
 
 #. module: fleet_rental
 #: model:ir.model.fields,help:fleet_rental.field_car_rental_contract__attachment_dropoff_ids
@@ -1961,12 +1996,6 @@ msgid "Running"
 msgstr "Em curso"
 
 #. module: fleet_rental
-#. odoo-javascript
-#: code:addons/fleet_rental/static/src/xml/handover_datetime.xml:0
-msgid "Set to the current time"
-msgstr "Definir para a hora atual"
-
-#. module: fleet_rental
 #: model:ir.model.fields,field_description:fleet_rental.field_car_rental_contract__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "Erro de entrega de SMS"
@@ -2022,6 +2051,15 @@ msgid "Send a contract to client"
 msgstr "Enviar um contrato ao cliente"
 
 #. module: fleet_rental
+#: model_terms:ir.ui.view,arch_db:fleet_rental.res_config_settings_view_form
+msgid ""
+"Send this link to the staff who do pickups and drop-offs: opened on their "
+"phone, it installs that screen as its own app."
+msgstr ""
+"Envie esta ligação a quem faz as entregas e recolhas: aberta no telemóvel, "
+"instala esse ecrã como uma app própria."
+
+#. module: fleet_rental
 #: model:mail.template,description:fleet_rental.mail_template_next_dropoff
 msgid "Sent the day before to the person handling the drop-off"
 msgstr "Enviado na véspera a quem trata da devolução"
@@ -2050,6 +2088,12 @@ msgstr "Enviado ao cliente com o orçamento de uma reserva"
 #: model_terms:ir.ui.view,arch_db:fleet_rental.car_rental_contract_form
 msgid "Set to Done"
 msgstr "Marcar como concluído"
+
+#. module: fleet_rental
+#. odoo-javascript
+#: code:addons/fleet_rental/static/src/xml/handover_datetime.xml:0
+msgid "Set to the current time"
+msgstr "Definir para a hora atual"
 
 #. module: fleet_rental
 #: model:ir.model.fields,help:fleet_rental.field_car_rental_contract__read_only

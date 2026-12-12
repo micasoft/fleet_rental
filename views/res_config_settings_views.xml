@@ -36,6 +36,16 @@
                             <field name="fleet_rental_calendar_sync"/>
                         </setting>
                     </block>
+                    <block title="Phone app" name="fleet_rental_phone_app">
+                        <setting id="fleet_rental_web_app_name" string="App name"
+                                 help="Name under the icon when Odoo is added to a phone's home screen. Empty: the company name.">
+                            <field name="web_app_name" class="w-75"/>
+                        </setting>
+                        <setting id="fleet_rental_handover_app_url"
+                                 help="Send this link to the staff who do pickups and drop-offs: opened on their phone, it installs that screen as its own app.">
+                            <field name="fleet_rental_handover_app_url" widget="CopyClipboardChar" class="w-100"/>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

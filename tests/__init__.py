@@ -10,3 +10,4 @@ from . import test_report
 from . import test_pickup_dropoff
 from . import test_views
 from . import test_chatter
+from . import test_app_icon

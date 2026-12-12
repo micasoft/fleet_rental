@@ -18,7 +18,9 @@
 #    If not, see <http://www.gnu.org/licenses/>.
 #
 #############################################################################
-from odoo import fields, models
+from urllib.parse import urlencode
+
+from odoo import _, fields, models
 
 # Hours a customer may return late before another day is charged.
 DEFAULT_TOLERANCE_DELAY = 3
@@ -61,3 +63,18 @@ class ResConfigSettings(models.TransientModel):
         default=False,
         config_parameter='fleet_rental_calendar_sync',
         help="The rents are synced with Odoo calendar for better support")
+
+    fleet_rental_handover_app_url = fields.Char(
+        string="Pickups & Drop-offs app",
+        compute='_compute_fleet_rental_handover_app_url',
+        help="Open this link on a phone to install the Pickups & Drop-offs screen as an app.")
+
+    def _compute_fleet_rental_handover_app_url(self):
+        base = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
+        url = f"{base}/scoped_app?" + urlencode({
+            'app_id': 'fleet_rental',
+            'path': 'scoped_app/handovers',
+            'app_name': _("Pickups & Drop-offs"),
+        })
+        for settings in self:
+            settings.fleet_rental_handover_app_url = url

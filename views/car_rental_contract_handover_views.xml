@@ -214,6 +214,7 @@
 
     <record id="action_car_rental_contract_handover" model="ir.actions.act_window">
         <field name="name">Pickups &amp; Drop-offs</field>
+        <field name="path">handovers</field>
         <field name="res_model">car.rental.contract</field>
         <field name="view_mode">kanban,list,calendar,form</field>
         <field name="view_ids" eval="[Command.clear(),

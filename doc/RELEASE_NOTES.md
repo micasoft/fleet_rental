@@ -8,6 +8,13 @@
   verifies them; single-column form with the booking on top, km, fuel slider,
   camera photos and the customer's signature. Pickup/Dropoff users see only
   the contracts they handle.
+- Phone app icon: Odoo added to a phone's home screen shows a rental icon
+  (blue, car and key) and the company name, or the "App name" set in
+  Settings ▸ Rental Management ▸ Phone app. The same settings block has a
+  link that installs "Pickups & Drop-offs" as an app of its own
+  (/odoo/handovers). Odoo's app menu uses the same icon. The icons are drawn
+  by `dev/make-app-icons`. Phones keep
+  the old icon until the shortcut is removed and added again.
 - New "Complete pickup" (starts the rental) and "Complete drop-off" (moves the
   contract to Checking) buttons, usable by the Pickup/Dropoff users.
 - Drop-off now records km, photos and the customer's signature.

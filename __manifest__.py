@@ -44,6 +44,7 @@ phone (km, fuel, photos, signature), and the rental invoiced through Accounting.
         'views/car_rental_contract_handover_views.xml',
         'views/car_tools_views.xml',
         'views/res_config_settings_views.xml',
+        'views/webclient_templates.xml',
         'views/res_partner_views.xml',
         'views/fleet_vehicle_views.xml',
         'reports/report_fleet_rental.xml',

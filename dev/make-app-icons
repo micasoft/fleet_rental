@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Draw the app icons (needs Pillow): the phone ones into static/img/ and
+Odoo's app menu one into static/description/icon.png.
+
+A white car seen from the front, with an orange key tag, on a full-bleed
+blue square: no transparency (iOS fills it with black) and everything inside
+the central 80% circle, so Android can crop it to any mask shape.
+
+    dev/make-app-icons        # rewrite the PNGs, then commit them
+"""
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+BLUE = (31, 78, 121)      # also the manifest theme/background colour: #1F4E79
+WHITE = (255, 255, 255)
+ORANGE = (242, 153, 74)
+GLASS = (164, 196, 226)
+SIZES = {'img/app-icon-192.png': 192, 'img/app-icon-512.png': 512, 'img/app-icon-ios.png': 180,
+         'description/icon.png': 200}
+S = 1024                  # drawn large, then scaled down for smooth edges
+OUT = Path(__file__).resolve().parent.parent / 'static'
+
+
+def draw():
+    img = Image.new('RGB', (S, S), BLUE)
+    d = ImageDraw.Draw(img)
+    # Car, front view, centred a little low to leave room for the key tag.
+    # Wheels first, so the body covers their tops.
+    d.rounded_rectangle((268, 640, 368, 760), 28, fill=WHITE)
+    d.rounded_rectangle((656, 640, 756, 760), 28, fill=WHITE)
+    # Roof and windscreen.
+    d.polygon([(340, 470), (400, 330), (624, 330), (684, 470)], fill=WHITE)
+    d.polygon([(378, 458), (424, 362), (600, 362), (646, 458)], fill=GLASS)
+    # Body.
+    d.rounded_rectangle((236, 460, 788, 680), 64, fill=WHITE)
+    # Mirrors.
+    d.rounded_rectangle((206, 450, 262, 488), 16, fill=WHITE)
+    d.rounded_rectangle((762, 450, 818, 488), 16, fill=WHITE)
+    # Headlights and grille.
+    d.ellipse((282, 520, 382, 590), fill=ORANGE)
+    d.ellipse((642, 520, 742, 590), fill=ORANGE)
+    d.rounded_rectangle((420, 540, 604, 572), 16, fill=BLUE)
+    d.rounded_rectangle((420, 604, 604, 624), 10, fill=BLUE)
+    # Key tag at the top right: a round orange tag with a white key.
+    d.ellipse((616, 176, 824, 384), fill=ORANGE, outline=BLUE, width=18)
+    d.ellipse((650, 246, 726, 322), outline=WHITE, width=18)    # key bow
+    d.line((722, 284, 792, 284), fill=WHITE, width=18)           # key blade
+    d.line((782, 284, 782, 318), fill=WHITE, width=16)           # teeth
+    d.line((754, 284, 754, 310), fill=WHITE, width=16)
+    return img
+
+
+def main():
+    big = draw()
+    for name, size in SIZES.items():
+        (OUT / name).parent.mkdir(parents=True, exist_ok=True)
+        big.resize((size, size), Image.LANCZOS).save(OUT / name, optimize=True)
+        print(OUT / name)
+
+
+if __name__ == '__main__':
+    main()
