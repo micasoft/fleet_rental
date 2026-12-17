@@ -97,3 +97,12 @@ class TestAppIcon(HttpCase):
             icon.load()
         self.assertEqual(icon.mode, 'RGB')
         self.assertEqual(icon.getpixel((2, 2)), (31, 78, 121))
+
+    def test_browser_tab_icon(self):
+        """The browser tab shows the rental icon, on the login page too."""
+        favicon = '<link type="image/x-icon" rel="shortcut icon" href="/fleet_rental/static/img/favicon.ico"/>'
+        self.assertIn(favicon, self.url_open('/web/login').text)
+        self.authenticate('admin', 'admin')
+        self.assertIn(favicon, self.url_open('/odoo').text)
+        res = self.url_open('/fleet_rental/static/img/favicon.ico')
+        self.assertEqual(res.status_code, 200)

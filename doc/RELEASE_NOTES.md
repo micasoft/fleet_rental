@@ -12,7 +12,7 @@
   (blue, car and key) and the company name, or the "App name" set in
   Settings ▸ Rental Management ▸ Phone app. The same settings block has a
   link that installs "Pickups & Drop-offs" as an app of its own
-  (/odoo/handovers). Odoo's app menu uses the same icon. The icons are drawn
+  (/odoo/handovers). Odoo's app menu and the browser tab use the same icon. The icons are drawn
   by `dev/make-app-icons`. Phones keep
   the old icon until the shortcut is removed and added again.
 - New "Complete pickup" (starts the rental) and "Complete drop-off" (moves the

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+    <!-- Browser tab icon, on every page that uses the base layout (login too). -->
+    <template id="layout" inherit_id="web.layout" name="Fleet Rental: browser tab icon">
+        <xpath expr="//link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">x_icon or '/fleet_rental/static/img/favicon.ico'</attribute>
+        </xpath>
+    </template>
+
     <!-- iPhones ignore the manifest icons: they read apple-touch-icon. -->
     <template id="webclient_bootstrap" inherit_id="web.webclient_bootstrap" name="Fleet Rental: phone app icon">
         <xpath expr="//link[@rel='apple-touch-icon']" position="attributes">
